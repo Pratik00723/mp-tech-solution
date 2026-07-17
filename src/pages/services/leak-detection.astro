@@ -1,0 +1,118 @@
+---
+import Layout from '~/layouts/Layout.astro';
+---
+
+<Layout
+    title="Leak Detection Services | M.P. Tech Solution"
+    description="Suspect a leak? Our advanced leak detection services in Lalitpur can find hidden water leaks in your walls, floors, and underground pipes, preventing costly damage.">
+
+    <main>
+        <section class="hero-slim">
+            <h1>Leak Detection</h1>
+            <p>Finding hidden leaks before they cause major damage.</p>
+        </section>
+
+        <section class="service-content">
+            <div class="content-body">
+                <h2>Professional Leak Detection in Lalitpur</h2>
+                <p>
+                    Advanced leak detection services using non-invasive technology to locate hidden water leaks in pipes, slabs, and walls without destructive digging.
+                </p>
+                <p>
+                    Signs you may have a hidden leak:
+                </p>
+                <ul>
+                    <li>An unexplained increase in your water bill</li>
+                    <li>The sound of running water when all fixtures are off</li>
+                    <li>Damp spots, discoloration, or mold on walls, ceilings, or floors</li>
+                    <li>A musty odor</li>
+                    <li>A water meter that is constantly spinning</li>
+                </ul>
+                <p>
+                    Our technicians are trained in the latest electronic leak detection and thermal imaging techniques to pinpoint the source of the problem quickly and accurately, saving you time and money.
+                </p>
+            </div>
+            <div class="call-to-action">
+                <h3>Suspect a Leak?</h3>
+                <p>Don't wait. Call us for a fast inspection.</p>
+                <a href="tel:+9779851110441" class="cta-button">+977 985-1110441</a>
+                <a href="mailto:mpbaburaza@gmail.com" class="cta-button">mpbaburaza@gmail.com</a>
+            </div>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    /* Styles are intentionally kept the same as water-heater-repair.astro for consistency */
+    .hero-slim {
+        padding: 4rem var(--padding-inline);
+        background-color: var(--deep-water-blue);
+        color: var(--warm-off-white);
+        text-align: center;
+    }
+    .hero-slim h1 {
+        color: var(--warm-off-white);
+        font-size: 2.5rem;
+    }
+
+    .service-content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 4rem;
+        padding: 4rem var(--padding-inline);
+        max-width: var(--max-width);
+        margin-inline: auto;
+        align-items: start;
+    }
+
+    @media (max-width: 768px) {
+        .service-content {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .content-body h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .content-body p, .content-body ul {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+    }
+
+    .content-body ul {
+        padding-left: 1.5rem;
+    }
+
+    .call-to-action {
+        background-color: #f7f4ee;
+        padding: 2rem;
+        border-radius: 8px;
+        text-align: center;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    .call-to-action h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .cta-button {
+        display: inline-block;
+        border: none;
+        background-color: var(--pipe-copper);
+        color: var(--warm-off-white);
+        padding: 0.75rem 2rem;
+        text-decoration: none;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 1rem;
+        transition: transform 0.2s ease;
+    }
+    .cta-button:hover {
+        transform: translateY(-2px);
+    }
+</style>

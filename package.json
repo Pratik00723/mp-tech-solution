@@ -1,0 +1,22 @@
+{
+  "name": "mp-tech-solution",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^7.0.3",
+    "astro": "^4.11.0",
+    "gsap": "^3.12.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.8.1",
+    "@types/csv-parse": "^1.1.12",
+    "typescript": "^5.5.3"
+  }
+}

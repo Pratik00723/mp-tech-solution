@@ -1,0 +1,78 @@
+
+---
+import Layout from '~/layouts/Layout.astro';
+import { getServiceAreas } from '~/lib/data';
+
+export async function getStaticPaths() {
+  const areas = await getServiceAreas();
+  return areas.map(area => {
+    // Create a URL-friendly slug from the area name
+    const slug = area.toLowerCase().replace(/ /g, '-');
+    return {
+      params: { area: slug },
+      props: { name: area }
+    };
+  });
+}
+
+const { name } = Astro.props;
+---
+
+<Layout
+    title={`Plumbing Services in ${name} | M.P. Tech Solution`}
+    description={`Your local expert plumber for ${name}, Lalitpur. We offer emergency repairs, drain cleaning, and more in your neighborhood.`}>
+
+    <main>
+        <section class="hero-slim">
+            <h1>Plumbing Services in <strong>{name}</strong></h1>
+            <p>Reliable, professional plumbing right in your neighborhood.</p>
+        </section>
+
+        <section>
+            <h2>Services Available in {name}</h2>
+            <!-- We can list specific services or a general CTA here -->
+            <p>
+                M.P. Tech Solution offers a complete range of plumbing services to residents and businesses in {name}.
+                From emergency leak repairs to routine maintenance and new installations, our expert team is ready to help.
+            </p>
+            <a href="/contact" class="cta-button">Request Service in {name}</a>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    .hero-slim {
+        padding: 4rem var(--padding-inline);
+        background-color: var(--deep-water-blue);
+        color: var(--warm-off-white);
+        text-align: center;
+    }
+    .hero-slim h1 {
+        color: var(--warm-off-white);
+        font-size: 2.5rem;
+    }
+    .hero-slim h1 strong {
+        color: var(--pipe-copper);
+    }
+    section {
+        padding: 4rem var(--padding-inline);
+        max-width: var(--max-width);
+        margin-inline: auto;
+    }
+    .cta-button {
+        display: inline-block;
+        margin-top: 2rem;
+        background-color: var(--pipe-copper);
+        color: var(--warm-off-white);
+        padding: 0.75rem 2rem;
+        text-decoration: none;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: 4px;
+        transition: transform 0.2s ease;
+    }
+    .cta-button:hover {
+        transform: translateY(-2px);
+    }
+</style>

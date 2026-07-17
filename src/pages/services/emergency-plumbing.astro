@@ -1,0 +1,120 @@
+---
+import Layout from '~/layouts/Layout.astro';
+---
+
+<Layout
+    title="Emergency Plumbing Services | M.P. Tech Solution"
+    description="24/7 emergency plumbing services in Lalitpur. Burst pipes, severe clogs, or major leaks, we're here to help when you need it most.">
+
+    <main>
+        <section class="hero-slim">
+            <h1>Emergency Plumbing</h1>
+            <p>Fast, 24/7 response for your plumbing emergencies.</p>
+        </section>
+
+        <section class="service-content">
+            <div class="content-body">
+                <h2>24/7 Emergency Plumbing in Lalitpur</h2>
+                <p>
+                    Round-the-clock emergency plumbing services in Lalitpur and Kathmandu. Call us anytime for burst pipes, severe leaks, overflowing toilets, and other urgent plumbing issues.
+                </p>
+                <p>
+                    Our emergency services cover:
+                </p>
+                <ul>
+                    <li>Burst pipes and major leaks</li>
+                    <li>Severe toilet, sink, or drain clogs</li>
+                    <li>Sewer system backups</li>
+                    <li>Water heater failures</li>
+                    <li>Gas line leaks (please also contact your gas provider)</li>
+                </ul>
+                <p>
+                    Our on-call technicians are ready to respond to your emergency with the tools and expertise needed to solve the problem. We prioritize your safety and work to resolve the issue as quickly as possible.
+                </p>
+            </div>
+            <div class="call-to-action">
+                <h3>Have an Emergency?</h3>
+                <p>Call us now for immediate help.</p>
+                <a href="tel:+9779851110441" class="cta-button cta-emergency">+977 985-1110441</a>
+            </div>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    /* Styles are intentionally kept the same, with an addition for the emergency button */
+    .hero-slim {
+        padding: 4rem var(--padding-inline);
+        background-color: var(--deep-water-blue);
+        color: var(--warm-off-white);
+        text-align: center;
+    }
+    .hero-slim h1 {
+        color: var(--warm-off-white);
+        font-size: 2.5rem;
+    }
+
+    .service-content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 4rem;
+        padding: 4rem var(--padding-inline);
+        max-width: var(--max-width);
+        margin-inline: auto;
+        align-items: start;
+    }
+
+    @media (max-width: 768px) {
+        .service-content {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .content-body h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .content-body p, .content-body ul {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+    }
+
+    .content-body ul {
+        padding-left: 1.5rem;
+    }
+
+    .call-to-action {
+        background-color: #f7f4ee;
+        padding: 2rem;
+        border-radius: 8px;
+        text-align: center;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    .call-to-action h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .cta-button {
+        display: inline-block;
+        border: none;
+        background-color: var(--pipe-copper);
+        color: var(--warm-off-white);
+        padding: 0.75rem 2rem;
+        text-decoration: none;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 1rem;
+        transition: transform 0.2s ease;
+    }
+    .cta-button:hover {
+        transform: translateY(-2px);
+    }
+    .cta-emergency {
+        background-color: #c0392b; /* A more urgent red */
+    }
+</style>

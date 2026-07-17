@@ -1,0 +1,92 @@
+
+---
+const serviceAreas = [
+    'Lalitpur', 'Patan Dhoka', 'Kupondole', 'Kumaripati', 'Pulchowk', 'Gwarko', 'Jhamsikhel', 'Kathmandu'
+];
+---
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="brand-column">
+                <h3>M.P. Tech Solution</h3>
+                <p>Your trusted plumbing and home repair experts in Lalitpur and the Kathmandu Valley.</p>
+            </div>
+            <div class="links-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/services">Services</a></li>
+                    <li><a href="/areas">Service Areas</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="areas-column">
+                <h4>Service Areas</h4>
+                <ul>
+                    {serviceAreas.map(area => <li>{area}</li>)}
+                    <li>...and more</li>
+                </ul>
+            </div>
+            <div class="contact-column">
+                <h4>Contact Us</h4>
+                <address>
+                    Lalitpur 44600, Nepal<br/>
+                    <a href="tel:+9779851110441">+977 985-1110441</a><br/>
+                    <a href="mailto:mpbaburaza@gmail.com">mpbaburaza@gmail.com</a><br/>
+                    <strong>Hours:</strong> 9AM - 5PM, Daily
+                </address>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; {new Date().getFullYear()} M.P. Tech Solution. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+<style>
+    footer {
+        background-color: var(--deep-water-blue);
+        color: var(--warm-off-white);
+        padding: 4rem var(--padding-inline) 2rem;
+        margin-top: 4rem;
+    }
+    .container {
+        max-width: var(--max-width);
+        margin-inline: auto;
+    }
+    .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+    h3, h4 {
+        font-family: var(--font-display);
+        color: var(--warm-off-white);
+        margin-bottom: 1rem;
+    }
+    p, address {
+        color: rgba(247, 244, 238, 0.8);
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+    li {
+        margin-bottom: 0.5rem;
+    }
+    a {
+        text-decoration: none;
+        color: rgba(247, 244, 238, 0.8);
+        transition: color 0.2s ease;
+    }
+    a:hover {
+        color: var(--pipe-copper);
+    }
+    .copyright {
+        text-align: center;
+        border-top: 1px solid rgba(247, 244, 238, 0.2);
+        padding-top: 2rem;
+        font-size: 0.9rem;
+        color: rgba(247, 244, 238, 0.6);
+    }
+</style>

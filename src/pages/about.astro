@@ -1,0 +1,86 @@
+
+---
+import Layout from '~/layouts/Layout.astro';
+---
+
+<Layout
+    title="About M.P. Tech Solution | Your Local Lalitpur Plumber"
+    description="Learn about M.P. Tech Solution, a trusted, locally-owned plumbing company dedicated to serving the Lalitpur and Kathmandu Valley communities with professional and reliable service.">
+
+    <main>
+        <section class="hero-slim">
+            <h1>About M.P. Tech Solution</h1>
+            <p>Your local, reliable plumbing experts.</p>
+        </section>
+
+        <section class="about-content">
+            <div class="story">
+                <h2>Founded on Expertise, Built on Trust.</h2>
+                <p>
+                    M.P. Tech Solution isn't just a name; it's a promise. Founded by a master plumber with over 15 years of hands-on experience in the Kathmandu Valley, our company was born from a simple idea: to provide a plumbing service that homeowners and businesses can truly rely on.
+                </p>
+                <p>
+                    We've seen it all, from the complexities of aging pipework in historic Patan to the demands of new construction in modern developments. This deep understanding of local infrastructure is what sets us apart. We're not just fixing pipes; we're providing lasting solutions tailored to the unique challenges of our community.
+                </p>
+                <p>
+                    Our approach is simple: do the job right the first time. We use high-quality materials, our technicians are highly skilled, and we stand behind our work. We believe that trust is earned through professionalism, transparent pricing, and a genuine commitment to customer satisfaction.
+                </p>
+            </div>
+            <div class="mission">
+                <h3>Our Mission</h3>
+                <blockquote>
+                    "To provide peace of mind to our community through expert, reliable, and honest plumbing services, ensuring the safety and comfort of every home and business we serve."
+                </blockquote>
+            </div>
+        </section>
+    </main>
+
+</Layout>
+
+<style>
+    .hero-slim {
+        padding: 4rem var(--padding-inline);
+        background-color: var(--deep-water-blue);
+        color: var(--warm-off-white);
+        text-align: center;
+    }
+    .hero-slim h1 {
+        color: var(--warm-off-white);
+        font-size: 2.5rem;
+    }
+
+    .about-content {
+        padding: 4rem var(--padding-inline);
+        max-width: 800px; /* Tighter max-width for readability */
+        margin-inline: auto;
+    }
+
+    .story h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        text-align: left;
+    }
+
+    .story p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+    }
+
+    .mission {
+        margin-top: 4rem;
+        border-left: 4px solid var(--pipe-copper);
+        padding-left: 2rem;
+    }
+
+    .mission h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .mission blockquote {
+        font-style: italic;
+        font-size: 1.2rem;
+        margin: 0;
+    }
+</style>

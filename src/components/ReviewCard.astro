@@ -1,0 +1,33 @@
+
+---
+interface Props {
+    text: string;
+    author?: string;
+}
+const { text, author } = Astro.props;
+---
+<div class="review-card">
+    <p class="review-text">"{text}"</p>
+    {author && <p class="review-author">- {author}</p>}
+</div>
+
+<style>
+    .review-card {
+        border-left: 4px solid var(--pipe-copper);
+        padding: 1.5rem 2rem;
+        background-color: rgba(255, 255, 255, 0.5); /* Slightly transparent white */
+        border-radius: 4px;
+    }
+    .review-text {
+        font-style: italic;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        color: var(--ink-charcoal);
+    }
+    .review-author {
+        font-family: var(--font-display);
+        font-weight: 700;
+        text-align: right;
+        color: var(--deep-water-blue);
+    }
+</style>

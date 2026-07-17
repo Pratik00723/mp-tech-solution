@@ -1,0 +1,78 @@
+
+---
+import Layout from '~/layouts/Layout.astro';
+import { getServices } from '~/lib/data';
+
+export async function getStaticPaths() {
+  const services = await getServices();
+  return services.map(service => {
+    // Create a URL-friendly slug from the service name
+    const slug = service.toLowerCase().replace(/ /g, '-');
+    return {
+      params: { service: slug },
+      props: { name: service }
+    };
+  });
+}
+
+const { name } = Astro.props;
+---
+
+<Layout
+    title={`${name} | Services | M.P. Tech Solution`}
+    description={`Expert ${name} services in Lalitpur. M.P. Tech Solution provides professional and reliable plumbing solutions.`}>
+
+    <main>
+        <section class="hero-slim">
+            <h1>Our <strong>{name}</strong> Service</h1>
+            <p>Professional solutions for your plumbing needs.</p>
+        </section>
+
+        <section>
+            <h2>About our {name} service</h2>
+            <p>
+                Here we will describe the {name} service in detail, explaining the process, the benefits, and why customers should choose M.P. Tech Solution.
+                This content will be tailored to be highly relevant for SEO.
+            </p>
+            <a href="/contact" class="cta-button">Request This Service</a>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    /* Styles are largely the same as the area pages, promoting consistency */
+    .hero-slim {
+        padding: 4rem var(--padding-inline);
+        background-color: var(--deep-water-blue);
+        color: var(--warm-off-white);
+        text-align: center;
+    }
+    .hero-slim h1 {
+        color: var(--warm-off-white);
+        font-size: 2.5rem;
+    }
+    .hero-slim h1 strong {
+        color: var(--pipe-copper);
+    }
+    section {
+        padding: 4rem var(--padding-inline);
+        max-width: var(--max-width);
+        margin-inline: auto;
+    }
+    .cta-button {
+        display: inline-block;
+        margin-top: 2rem;
+        background-color: var(--pipe-copper);
+        color: var(--warm-off-white);
+        padding: 0.75rem 2rem;
+        text-decoration: none;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: 4px;
+        transition: transform 0.2s ease;
+    }
+    .cta-button:hover {
+        transform: translateY(-2px);
+    }
+</style>

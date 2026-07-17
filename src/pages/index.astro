@@ -1,0 +1,329 @@
+
+---
+import Layout from '~/layouts/Layout.astro';
+import ServiceCard from '~/components/ServiceCard.astro';
+import ReviewCard from '~/components/ReviewCard.astro';
+import Icon from '~/components/Icon.astro';
+
+const services = [
+    { title: "Plumbing leak detection" },
+    { title: "Plumbing leak repair" },
+    { title: "Plumbing pipe repair" },
+    { title: "Shower installation" },
+    { title: "Tap installation" },
+    { title: "Toilet installation" },
+    { title: "Water heater installation" },
+    { title: "Water tank installation" },
+    { title: "Water tank repair" },
+    { title: "Drain cleaning" },
+    { title: "Sewer repair" },
+    { title: "Commercial plumbing" },
+    { title: "Contract plumbing" },
+    { title: "Emergency Services" },
+    { title: "Plumbing Inspection" },
+    { title: "Plumbing Maintenance" },
+    { title: "Housing Plumbing Contractor" },
+    { title: "Kitchen Plumbing" },
+    { title: "Solar Installation" },
+];
+
+function slugify(text) {
+    return text.toString().toLowerCase()
+        .replace(/\s+/g, '-')           // Replace spaces with -
+        .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
+        .replace(/\-\-+/g, '-')         // Replace multiple - with single -
+        .replace(/^-+/, '')             // Trim - from start of text
+        .replace(/-+$/, '');            // Trim - from end of text
+}
+const reviews = [
+    { text: "Very good service and fine work from them. I am very much satisfy with MP tech solution work." },
+    { text: "Best expert and professional plumbers and plumbing services" },
+    { text: "In my whole life this place Is the best and relaible for plumbing, housing" }
+];
+const featuredServices = services.slice(0, 8);
+---
+
+<Layout
+    title="M.P. Tech Solution | Plumber Near Me in Lalitpur, Nepal"
+    description="Need a plumber near me? M.P. Tech Solution offers reliable plumbing, leak repair, drain cleaning, water heater & tank installation across Lalitpur and Kathmandu valley.">
+
+    <main>
+        <div class="water-bg" aria-hidden="true">
+            <svg class="wave wave-1" viewBox="0 0 1440 200" preserveAspectRatio="none">
+                <path d="M0,100 C360,200 720,0 1080,100 C1260,150 1350,100 1440,80 L1440,200 L0,200 Z" fill="var(--deep-water-blue)" opacity="0.03" />
+            </svg>
+            <svg class="wave wave-2" viewBox="0 0 1440 200" preserveAspectRatio="none">
+                <path d="M0,120 C240,40 480,160 720,80 C960,0 1200,160 1440,100 L1440,200 L0,200 Z" fill="var(--deep-water-blue)" opacity="0.02" />
+            </svg>
+        </div>
+
+        <section class="hero">
+            <h1>Trusted Plumbing in Lalitpur.</h1>
+            <p>Fast, reliable service for leaks, drains, and installations.</p>
+            <a href="tel:+9779851110441" class="button">CALL NOW</a>
+        </section>
+
+        <section class="services">
+             <h2>
+                <Icon name="drop" class="section-icon" />
+                Our Services
+             </h2>
+             <div class="service-grid">
+                {featuredServices.map(service => (
+                    <a href={`/services/${slugify(service.title)}`} class="service-link">
+                        <ServiceCard title={service.title} icon="wrench" />
+                    </a>
+                ))}
+             </div>
+             <div class="view-more">
+                <a href="/services" class="button">View All Services</a>
+             </div>
+        </section>
+
+        <div class="copper-divider" aria-hidden="true"></div>
+
+        <section class="reviews">
+            <h2>
+                <Icon name="drop" class="section-icon" />
+                What Our Customers Say
+            </h2>
+            <div class="carousel-container">
+                <div class="carousel" id="reviewCarousel">
+                    {reviews.map((review, index) => (
+                        <div class="carousel-slide" data-index={index}>
+                            <ReviewCard text={review.text} />
+                        </div>
+                    ))}
+                </div>
+                <div class="carousel-indicators">
+                    {reviews.map((_, index) => (
+                        <button
+                            class={`indicator ${index === 0 ? 'active' : ''}`}
+                            data-index={index}
+                            aria-label={`Go to review ${index + 1}`}
+                        />
+                    ))}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <!-- Footer content will go here -->
+    </footer>
+
+</Layout>
+
+<script>
+    function initCarousel() {
+        const carousel = document.getElementById('reviewCarousel');
+        if (!carousel) return;
+        const slides = carousel.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.indicator');
+        let currentIndex = 0;
+
+        function showSlide(index: number) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            indicators.forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        }
+
+        // Auto-rotate every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // Handle indicator clicks
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                currentIndex = index;
+                showSlide(currentIndex);
+            });
+        });
+
+        // Initialize first slide as active
+        showSlide(0);
+    }
+
+function initScrollAnimations() {
+        const serviceLinks = gsap.utils.toArray('.service-link');
+        if (!serviceLinks.length) return;
+
+        serviceLinks.forEach((link) => {
+            gsap.from(link, {
+                opacity: 0,
+                y: 50,
+                scale: 0.95,
+                duration: 0.5,
+                ease: "power1.out",
+                scrollTrigger: {
+                    trigger: link,
+                    start: "top 85%",
+                    toggleActions: "play none none none",
+                }
+            });
+        });
+    }
+
+    // Run when DOM is ready
+    document.addEventListener('astro:page-load', () => {
+        initCarousel();
+        initScrollAnimations();
+    });
+
+    // In case astro:page-load doesn't fire on initial load
+    document.addEventListener('DOMContentLoaded', () => {
+        initCarousel();
+        initScrollAnimations();
+    });
+</script>
+
+<style>
+    /* ... existing styles ... */
+    .hero, .services, .reviews {
+        padding: 4rem var(--padding-inline);
+        max-width: var(--max-width);
+        margin-inline: auto;
+        position: relative;
+        z-index: 1;
+    }
+    .hero { text-align: center; }
+    h1 { font-size: 3.5rem; font-weight: 700; max-width: 12ch; margin-inline: auto; }
+    .hero p { font-size: 1.25rem; max-width: 45ch; margin: 1.5rem auto 2.5rem; }
+    
+    h2 {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+    .section-icon {
+        color: var(--pipe-copper);
+        width: 28px;
+        height: 28px;
+    }
+
+    .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+    .service-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-link:hover {
+        transform: translateY(-8px) scale(1.05);
+    }
+
+    .view-more {
+        text-align: center;
+        margin-top: 2.5rem;
+    }
+
+    /* Carousel styles */
+    .carousel-container {
+        max-width: 800px;
+        margin-inline: auto;
+    }
+
+    .carousel {
+        position: relative;
+        height: 200px;
+    }
+
+    .carousel-slide {
+        position: absolute;
+        width: 100%;
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out;
+    }
+
+    .carousel-slide.active {
+        opacity: 1;
+        position: relative;
+    }
+
+    .carousel-indicators {
+        display: flex;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+    }
+
+    .indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: none;
+        background-color: var(--pipe-copper);
+        opacity: 0.5;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+    }
+
+    .indicator.active {
+        opacity: 1;
+    }
+
+    .indicator:hover {
+        opacity: 0.75;
+    }
+
+    /* Water Background Waves */
+    .water-bg {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .wave {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 300px;
+    }
+
+    .wave-1 {
+        animation: wave-drift 8s ease-in-out infinite alternate;
+    }
+
+    .wave-2 {
+        bottom: 40px;
+        animation: wave-drift-2 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes wave-drift {
+        0% { transform: translateX(0) scaleY(1); }
+        100% { transform: translateX(30px) scaleY(1.05); }
+    }
+
+    @keyframes wave-drift-2 {
+        0% { transform: translateX(0) scaleY(1); }
+        100% { transform: translateX(-20px) scaleY(1.08); }
+    }
+
+    /* Copper divider between sections */
+    .copper-divider {
+        width: 80px;
+        height: 3px;
+        background-color: var(--pipe-copper);
+        margin: 0 auto;
+        border-radius: 2px;
+    }
+</style>

@@ -1,0 +1,116 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import ServiceCard from '~/components/ServiceCard.astro';
+
+// We can reuse the same services list or a subset
+const servicesInArea = [
+    { title: "Water Heater Repair", icon: "wrench", url: "/services/water-heater-repair" },
+    { title: "Drain Cleaning", icon: "wrench", url: "/services/drain-cleaning" },
+    { title: "Leak Detection", icon: "wrench", url: "/services/leak-detection" },
+    { title: "Repiping Services", icon: "wrench", url: "/services/repiping-services" },
+    { title: "Emergency Plumbing", icon: "wrench", url: "/services/emergency-plumbing" },
+    { title: "Contract Plumbing", icon: "wrench", url: "/services/contract-plumbing" },
+    { title: "Shower installation", icon: "wrench", url: "/services/shower-installation" },
+    { title: "Tap installation", icon: "wrench", url: "/services/tap-installation" },
+    { title: "Toilet installation", icon: "wrench", url: "/services/toilet-installation" },
+    { title: "Water tank installation", icon: "wrench", url: "/services/water-tank-installation" },
+    { title: "Solar Installation", icon: "wrench", url: "/services/solar-installation" },
+    { title: "Housing plumbing contract", icon: "wrench", url: "/services/housing-plumbing-contractor" },
+];
+---
+
+<Layout
+    title="Plumbing Services in Kathmandu | M.P. Tech Solution"
+    description="Your trusted local plumber in Kathmandu. We offer a full range of residential and commercial plumbing services throughout the Kathmandu valley.">
+
+    <main>
+        <section class="hero-slim">
+            <h1>Plumbing Services in Kathmandu</h1>
+            <p>Reliable, professional plumbing for the heart of Nepal.</p>
+        </section>
+
+        <section class="area-content">
+            <div class="area-description">
+                <h2>Serving the Kathmandu Community</h2>
+                <p>
+                    M.P. Tech Solution is proud to offer our full range of expert plumbing services to homes and businesses throughout the Kathmandu metropolitan area. From the historic alleys of the old city to the bustling new developments, our team is equipped to handle the unique plumbing challenges of the valley.
+                </p>
+                <p>
+                    Our local technicians understand the specific needs of Kathmandu residents and are committed to providing timely, efficient, and high-quality service.
+                </p>
+            </div>
+        </section>
+
+        <section class="services-in-area">
+            <h2>Services Available in Kathmandu</h2>
+            <div class="service-grid">
+                {servicesInArea.map(service => (
+                    <a href={service.url} class="service-link">
+                        <ServiceCard title={service.title} icon={service.icon} />
+                    </a>
+                ))}
+            </div>
+        </section>
+    </main>
+
+</Layout>
+
+<style>
+    .hero-slim {
+        padding: 4rem var(--padding-inline);
+        background-color: var(--deep-water-blue);
+        color: var(--warm-off-white);
+        text-align: center;
+    }
+    .hero-slim h1 {
+        color: var(--warm-off-white);
+        font-size: 2.5rem;
+    }
+
+    .area-content {
+        padding: 4rem var(--padding-inline);
+        max-width: 800px;
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .area-content h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .area-content p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    .services-in-area {
+        padding: 4rem var(--padding-inline);
+        max-width: var(--max-width);
+        margin-inline: auto;
+        border-top: 1px solid rgba(0,0,0,0.1);
+        margin-top: 2rem;
+    }
+    .services-in-area h2 {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .service-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-link:hover {
+        transform: translateY(-8px) scale(1.05);
+    }
+</style>

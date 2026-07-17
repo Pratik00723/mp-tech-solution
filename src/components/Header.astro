@@ -1,0 +1,100 @@
+
+---
+---
+<header>
+    <div class="container">
+        <a href="/" class="logo">
+            <span class="logo-text">M.P. Tech Solution</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/areas">Service Areas</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="contact-info">
+            <a href="tel:+9779851110441" class="contact-link phone-number">
+                +977 985-1110441
+            </a>
+        </div>
+    </div>
+</header>
+
+<style>
+    header {
+        background-color: var(--warm-off-white);
+        padding: 1.5rem var(--padding-inline);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: var(--max-width);
+        margin-inline: auto;
+    }
+    .logo {
+        text-decoration: none;
+    }
+    .logo-text {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: var(--deep-water-blue);
+        text-decoration: none;
+    }
+    nav ul {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    nav a {
+        text-decoration: none;
+        color: var(--ink-charcoal);
+        font-weight: 700;
+        position: relative;
+    }
+     nav a::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        transform: scaleX(0);
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: var(--pipe-copper);
+        transform-origin: bottom right;
+        transition: transform 0.25s ease-out;
+    }
+    nav a:hover::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+    }
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.3rem;
+    }
+    .contact-link {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: var(--deep-water-blue);
+        text-decoration: none;
+        border: 1px solid var(--pipe-copper);
+        padding: 0.4rem 1rem;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+        font-size: 0.85rem;
+    }
+    .contact-link:hover {
+        background-color: var(--pipe-copper);
+        color: var(--warm-off-white);
+    }
+</style>

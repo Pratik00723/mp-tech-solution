@@ -1,0 +1,52 @@
+
+---
+import Icon from '~/components/Icon.astro';
+interface Props {
+    title: string;
+    icon: string;
+}
+const { title, icon } = Astro.props;
+---
+<div class="card">
+    <div class="icon-wrapper">
+        <Icon name={icon} />
+    </div>
+    <h3>{title}</h3>
+</div>
+
+<style>
+    .card {
+        border: 1px solid rgba(0,0,0,0.08);
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        background-color: var(--warm-off-white);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 200px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .card:hover {
+        transform: translateY(-6px);
+        border-color: var(--pipe-copper);
+        box-shadow: 0 8px 24px rgba(27, 75, 102, 0.1);
+    }
+    .icon-wrapper {
+        margin-bottom: 1rem;
+        color: var(--pipe-copper);
+    }
+    .icon-wrapper :global(svg) {
+        margin-inline: auto;
+        width: 32px;
+        height: 32px;
+    }
+    h3 {
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+</style>

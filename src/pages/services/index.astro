@@ -1,0 +1,94 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import ServiceCard from '~/components/ServiceCard.astro';
+
+const services = [
+    "Plumbing leak detection",
+    "Plumbing leak repair",
+    "Plumbing pipe repair",
+    "Shower installation",
+    "Tap installation",
+    "Toilet installation",
+    "Water heater installation",
+    "Water tank installation",
+    "Water tank repair",
+    "Drain cleaning",
+    "Sewer repair",
+    "Commercial plumbing",
+    "Contract plumbing",
+    "Emergency Services",
+    "Plumbing Inspection",
+    "Plumbing Maintenance",
+    "Housing Plumbing Contractor",
+    "Kitchen Plumbing",
+    "Solar Installation",
+];
+
+function slugify(text) {
+    return text.toString().toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[^\w\-]+/g, '')
+        .replace(/\-\-+/g, '-')
+        .replace(/^-+/, '')
+        .replace(/-+$/, '');
+}
+---
+
+<Layout
+    title="Our Services | M.P. Tech Solution"
+    description="Explore the wide range of professional plumbing services offered by M.P. Tech Solution, from leak detection to emergency repairs.">
+
+    <main>
+        <section class="hero-slim">
+            <h1>Our Plumbing Services</h1>
+            <p>Comprehensive solutions for your home and business.</p>
+        </section>
+
+        <section class="services-list">
+             <div class="service-grid">
+                {services.map(service => (
+                    <a href={`/services/${slugify(service)}`} class="service-link">
+                        <ServiceCard title={service} icon="wrench" />
+                    </a>
+                ))}
+             </div>
+        </section>
+    </main>
+
+</Layout>
+
+<style>
+    .hero-slim {
+        padding: 4rem var(--padding-inline);
+        background-color: var(--deep-water-blue);
+        color: var(--warm-off-white);
+        text-align: center;
+    }
+    .hero-slim h1 {
+        color: var(--warm-off-white);
+        font-size: 2.5rem;
+    }
+
+    .services-list {
+        padding: 4rem var(--padding-inline);
+        max-width: var(--max-width);
+        margin-inline: auto;
+    }
+
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .service-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-link:hover {
+        transform: translateY(-8px) scale(1.05);
+    }
+</style>

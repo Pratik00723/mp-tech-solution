@@ -1,0 +1,83 @@
+---
+import Layout from '~/layouts/Layout.astro';
+
+const areas = [
+    { name: "Kathmandu", url: "/areas/kathmandu", description: "Serving all major neighborhoods within the Ring Road and beyond." },
+    { name: "Pokhara", url: "/areas/pokhara", description: "Providing expert plumbing services to the Lakeside area and surrounding communities." },
+    { name: "Lalitpur", url: "/areas/lalitpur", description: "Our home base, offering rapid response times throughout Patan, Jawalakhel, and all of Lalitpur." },
+];
+---
+
+<Layout
+    title="Service Areas | M.P. Tech Solution"
+    description="M.P. Tech Solution proudly serves Kathmandu, Pokhara, and Lalitpur with professional plumbing and repair services.">
+
+    <main>
+        <section class="hero-slim">
+            <h1>Our Service Areas</h1>
+            <p>Bringing expert plumbing to your neighborhood.</p>
+        </section>
+
+        <section class="areas-list">
+            {areas.map(area => (
+                <a href={area.url} class="area-card">
+                    <h2>{area.name}</h2>
+                    <p>{area.description}</p>
+                    <span class="cta-link">View Services in {area.name} &rarr;</span>
+                </a>
+            ))}
+        </section>
+    </main>
+</Layout>
+
+<style>
+    .hero-slim {
+        padding: 4rem var(--padding-inline);
+        background-color: var(--deep-water-blue);
+        color: var(--warm-off-white);
+        text-align: center;
+    }
+    .hero-slim h1 {
+        color: var(--warm-off-white);
+        font-size: 2.5rem;
+    }
+
+    .areas-list {
+        padding: 4rem var(--padding-inline);
+        max-width: var(--max-width);
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .area-card {
+        display: block;
+        padding: 2rem;
+        border: 1px solid rgba(0,0,0,0.1);
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--ink-charcoal);
+        transition: all 0.2s ease;
+    }
+
+    .area-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .area-card h2 {
+        font-size: 1.75rem;
+        color: var(--pipe-copper);
+        margin-bottom: 1rem;
+    }
+
+    .area-card p {
+        margin-bottom: 1.5rem;
+    }
+
+    .cta-link {
+        font-weight: 700;
+        color: var(--deep-water-blue);
+    }
+</style>

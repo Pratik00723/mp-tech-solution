@@ -1,0 +1,119 @@
+---
+import Layout from '~/layouts/Layout.astro';
+---
+
+<Layout
+    title="Drain Cleaning Services | M.P. Tech Solution"
+    description="Professional drain cleaning services in Lalitpur. We clear clogged sinks, toilets, showers, and main sewer lines quickly and effectively.">
+
+    <main>
+        <section class="hero-slim">
+            <h1>Drain Cleaning</h1>
+            <p>Fast and effective solutions for clogged drains.</p>
+        </section>
+
+        <section class="service-content">
+            <div class="content-body">
+                <h2>Slow or Clogged Drains?</h2>
+                <p>
+                    A clogged drain can be a major inconvenience, causing slow drainage, unpleasant odors, and even water backups. At M.P. Tech Solution, we offer professional drain cleaning services to tackle even the toughest blockages, restoring your plumbing system to perfect working order.
+                </p>
+                <p>
+                    We can clear clogs in:
+                </p>
+                <ul>
+                    <li>Kitchen Sinks (grease, food particles)</li>
+                    <li>Bathroom Sinks, Tubs, and Showers (hair, soap scum)</li>
+                    <li>Toilets</li>
+                    <li>Floor Drains</li>
+                    <li>Main Sewer Lines</li>
+                </ul>
+                <p>
+                    Using state-of-the-art equipment, our technicians can quickly identify the source of the blockage and clear it safely without damaging your pipes. Don't rely on harsh chemical drain cleaners that can cause long-term damage.
+                </p>
+            </div>
+            <div class="call-to-action">
+                <h3>Clear Your Drains Today</h3>
+                <p>Call us now to schedule a service.</p>
+                <a href="tel:+9779851110441" class="cta-button">+977 985-1110441</a>
+                <a href="mailto:mpbaburaza@gmail.com" class="cta-button">mpbaburaza@gmail.com</a>
+            </div>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    /* Styles are intentionally kept the same as water-heater-repair.astro for consistency */
+    .hero-slim {
+        padding: 4rem var(--padding-inline);
+        background-color: var(--deep-water-blue);
+        color: var(--warm-off-white);
+        text-align: center;
+    }
+    .hero-slim h1 {
+        color: var(--warm-off-white);
+        font-size: 2.5rem;
+    }
+
+    .service-content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 4rem;
+        padding: 4rem var(--padding-inline);
+        max-width: var(--max-width);
+        margin-inline: auto;
+        align-items: start;
+    }
+
+    @media (max-width: 768px) {
+        .service-content {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .content-body h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .content-body p, .content-body ul {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+    }
+
+    .content-body ul {
+        padding-left: 1.5rem;
+    }
+
+    .call-to-action {
+        background-color: #f7f4ee;
+        padding: 2rem;
+        border-radius: 8px;
+        text-align: center;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    .call-to-action h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .cta-button {
+        display: inline-block;
+        border: none;
+        background-color: var(--pipe-copper);
+        color: var(--warm-off-white);
+        padding: 0.75rem 2rem;
+        text-decoration: none;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 1rem;
+        transition: transform 0.2s ease;
+    }
+    .cta-button:hover {
+        transform: translateY(-2px);
+    }
+
+</style>

@@ -1,0 +1,103 @@
+
+---
+import Header from '~/components/Header.astro';
+import Footer from '~/components/Footer.astro';
+import '~/styles/global.css';
+
+interface Props {
+		title: string;
+		description: string;
+}
+
+const { title, description } = Astro.props;
+
+const siteUrl = "https://mptechsolution.com.np";
+const siteName = "M.P. Tech Solution";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/png" href="/images/logo.png" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+
+		<!-- Open Graph / Social Share -->
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={siteUrl} />
+		<meta property="og:image" content={`${siteUrl}/images/logo.png`} />
+		<meta property="og:site_name" content={siteName} />
+
+		<!-- LocalBusiness Structured Data -->
+		<script type="application/ld+json" set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@type": "LocalBusiness",
+			"name": "M.P. Tech Solution",
+			"image": `${siteUrl}/images/logo.png`,
+			"telephone": "+977 985-1110441",
+			"email": "mpbaburaza@gmail.com",
+			"address": {
+				"@type": "PostalAddress",
+				"addressLocality": "Lalitpur",
+				"addressRegion": "Bagmati",
+				"addressCountry": "NP",
+				"postalCode": "44600"
+			},
+			"areaServed": ["Lalitpur", "Kathmandu", "Pokhara"],
+			"openingHoursSpecification": [
+				{
+					"@type": "OpeningHoursSpecification",
+					"dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+					"opens": "09:00",
+					"closes": "17:00"
+				}
+			],
+			"url": siteUrl
+		})} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+	</head>
+	<body>
+		<Header />
+		<slot />
+		<Footer />
+	</body>
+</html>
+
+<script>
+	import { gsap } from "gsap";
+	import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	function initScrollAnimations() {
+		const serviceLinks = gsap.utils.toArray('.service-link');
+		if (!serviceLinks.length) return;
+
+		serviceLinks.forEach((link) => {
+			gsap.from(link, {
+				opacity: 0,
+				y: 50,
+				scale: 0.95,
+				duration: 0.5,
+				ease: "power1.out",
+				scrollTrigger: {
+					trigger: link,
+					start: "top 85%",
+					toggleActions: "play none none none",
+				}
+			});
+		});
+	}
+
+	document.addEventListener('astro:page-load', initScrollAnimations);
+	document.addEventListener('DOMContentLoaded', initScrollAnimations);
+</script>

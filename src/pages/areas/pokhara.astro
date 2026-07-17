@@ -1,0 +1,107 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import ServiceCard from '~/components/ServiceCard.astro';
+
+const servicesInArea = [
+    { title: "Water Heater Repair", icon: "wrench", url: "/services/water-heater-repair" },
+    { title: "Drain Cleaning", icon: "wrench", url: "/services/drain-cleaning" },
+    { title: "Leak Detection", icon: "wrench", url: "/services/leak-detection" },
+    { title: "Repiping Services", icon: "wrench", url: "/services/repiping-services" },
+    { title: "Emergency Plumbing", icon: "wrench", url: "/services/emergency-plumbing" },
+    { title: "Contract Plumbing", icon: "wrench", url: "/services/contract-plumbing" },
+];
+---
+
+<Layout
+    title="Plumbing Services in Pokhara | M.P. Tech Solution"
+    description="M.P. Tech Solution now offers expert plumbing services in Pokhara. From Lakeside to the surrounding areas, we provide reliable repairs and installations.">
+
+    <main>
+        <section class="hero-slim">
+            <h1>Plumbing Services in Pokhara</h1>
+            <p>Bringing our trusted services to the beautiful city of Pokhara.</p>
+        </section>
+
+        <section class="area-content">
+            <div class="area-description">
+                <h2>Now Serving the Pokhara Community</h2>
+                <p>
+                    We are excited to announce that M.P. Tech Solution is expanding its services to the Pokhara Valley. We offer the same high standard of plumbing services that our customers in Kathmandu have come to trust. Whether you're a homeowner near Phewa Lake or a business in the city center, our team is ready to help.
+                </p>
+            </div>
+        </section>
+
+        <section class="services-in-area">
+            <h2>Services Available in Pokhara</h2>
+            <div class="service-grid">
+                {servicesInArea.map(service => (
+                    <a href={service.url} class="service-link">
+                        <ServiceCard title={service.title} icon={service.icon} />
+                    </a>
+                ))}
+            </div>
+        </section>
+    </main>
+
+</Layout>
+
+<style>
+    /* Styles are intentionally kept the same as kathmandu.astro for consistency */
+    .hero-slim {
+        padding: 4rem var(--padding-inline);
+        background-color: var(--deep-water-blue);
+        color: var(--warm-off-white);
+        text-align: center;
+    }
+    .hero-slim h1 {
+        color: var(--warm-off-white);
+        font-size: 2.5rem;
+    }
+
+    .area-content {
+        padding: 4rem var(--padding-inline);
+        max-width: 800px;
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .area-content h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .area-content p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    .services-in-area {
+        padding: 4rem var(--padding-inline);
+        max-width: var(--max-width);
+        margin-inline: auto;
+        border-top: 1px solid rgba(0,0,0,0.1);
+        margin-top: 2rem;
+    }
+    .services-in-area h2 {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .service-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-link:hover {
+        transform: translateY(-8px) scale(1.05);
+    }
+</style>

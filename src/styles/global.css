@@ -1,0 +1,89 @@
+/*
+  Josh W Comeau's CSS Reset
+  https://www.joshwcomeau.com/css/custom-css-reset/
+*/
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html, body {
+  height: 100%;
+}
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+input, button, textarea, select {
+  font: inherit;
+}
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+#root, #__next {
+  isolation: isolate;
+}
+
+
+/*
+  Design Tokens for M.P. Tech Solution
+*/
+:root {
+  /* Color Palette */
+  --deep-water-blue: #1B4B66;
+  --pipe-copper: #B5651D;
+  --valley-green: #6B8068;
+  --warm-off-white: #F7F4EE;
+  --ink-charcoal: #1E2328;
+
+  /* Typography */
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Layout */
+  --max-width: 1200px;
+  --padding-inline: 1.5rem;
+}
+
+body {
+    background-color: var(--warm-off-white);
+    color: var(--ink-charcoal);
+    font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--deep-water-blue);
+}
+
+/*
+  Button Styles & Animations
+*/
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: var(--deep-water-blue);
+  color: var(--warm-off-white);
+  border: none;
+  border-radius: 4px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 500;
+  cursor: pointer;
+
+  /* This is the magic! */
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.button:hover {
+  /* Move the button up slightly */
+  transform: translateY(-3px);
+  /* Add a subtle shadow to give a "lifting" effect */
+  box-shadow: 0 4px 12px rgba(27, 75, 102, 0.2);
+}

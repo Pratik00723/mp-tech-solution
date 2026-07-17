@@ -1,0 +1,118 @@
+---
+import Layout from '~/layouts/Layout.astro';
+---
+
+<Layout
+    title="Water Heater Repair | M.P. Tech Solution"
+    description="Expert water heater repair services in Lalitpur. We fix all major brands and models, ensuring you have reliable hot water.">
+
+    <main>
+        <section class="hero-slim">
+            <h1>Water Heater Repair</h1>
+            <p>Fast, reliable repairs to get your hot water running again.</p>
+        </section>
+
+        <section class="service-content">
+            <div class="content-body">
+                <h2>Reliable Water Heater Repair in Lalitpur</h2>
+                <p>
+                    Fast water heater repair services in Lalitpur. Our technicians diagnose and fix common issues like no hot water, strange noises, leaks, and thermostat problems.
+                </p>
+                <p>
+                    Common issues we fix:
+                </p>
+                <ul>
+                    <li>No hot water or insufficient hot water</li>
+                    <li>Leaking tank</li>
+                    <li>Strange noises (popping, rumbling)</li>
+                    <li>Discolored or smelly water</li>
+                    <li>Pilot light issues</li>
+                </ul>
+                <p>
+                    We provide upfront pricing and a clear explanation of the required repairs before any work begins. Our goal is to provide a fast, effective solution that lasts.
+                p>
+            </div>
+            <div class="call-to-action">
+                <h3>Need a Repair?</h3>
+                <p>Call us now for immediate assistance.</p>
+                <a href="tel:+9779851110441" class="cta-button">+977 985-1110441</a>
+                <a href="mailto:mpbaburaza@gmail.com" class="cta-button">mpbaburaza@gmail.com</a>
+            </div>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    .hero-slim {
+        padding: 4rem var(--padding-inline);
+        background-color: var(--deep-water-blue);
+        color: var(--warm-off-white);
+        text-align: center;
+    }
+    .hero-slim h1 {
+        color: var(--warm-off-white);
+        font-size: 2.5rem;
+    }
+
+    .service-content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 4rem;
+        padding: 4rem var(--padding-inline);
+        max-width: var(--max-width);
+        margin-inline: auto;
+        align-items: start;
+    }
+
+    @media (max-width: 768px) {
+        .service-content {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .content-body h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .content-body p, .content-body ul {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+    }
+
+    .content-body ul {
+        padding-left: 1.5rem;
+    }
+
+    .call-to-action {
+        background-color: #f7f4ee; /* A lighter shade of warm-off-white */
+        padding: 2rem;
+        border-radius: 8px;
+        text-align: center;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    .call-to-action h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .cta-button {
+        display: inline-block;
+        border: none;
+        background-color: var(--pipe-copper);
+        color: var(--warm-off-white);
+        padding: 0.75rem 2rem;
+        text-decoration: none;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 1rem;
+        transition: transform 0.2s ease;
+    }
+    .cta-button:hover {
+        transform: translateY(-2px);
+    }
+
+</style>

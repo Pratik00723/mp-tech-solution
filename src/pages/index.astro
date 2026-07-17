@@ -6,25 +6,25 @@ import ReviewCard from '~/components/ReviewCard.astro';
 import Icon from '~/components/Icon.astro';
 
 const services = [
-    { title: "Plumbing leak detection" },
-    { title: "Plumbing leak repair" },
-    { title: "Plumbing pipe repair" },
-    { title: "Shower installation" },
-    { title: "Tap installation" },
-    { title: "Toilet installation" },
-    { title: "Water heater installation" },
-    { title: "Water tank installation" },
-    { title: "Water tank repair" },
-    { title: "Drain cleaning" },
-    { title: "Sewer repair" },
-    { title: "Commercial plumbing" },
-    { title: "Contract plumbing" },
-    { title: "Emergency Services" },
-    { title: "Plumbing Inspection" },
-    { title: "Plumbing Maintenance" },
-    { title: "Housing Plumbing Contractor" },
-    { title: "Kitchen Plumbing" },
-    { title: "Solar Installation" },
+    { title: "Plumbing leak detection", icon: "search" },
+    { title: "Plumbing leak repair", icon: "pipe" },
+    { title: "Plumbing pipe repair", icon: "pipe" },
+    { title: "Shower installation", icon: "shower" },
+    { title: "Tap installation", icon: "tap" },
+    { title: "Toilet installation", icon: "toilet" },
+    { title: "Water heater installation", icon: "flame" },
+    { title: "Water tank installation", icon: "tank" },
+    { title: "Water tank repair", icon: "tank" },
+    { title: "Drain cleaning", icon: "trash" },
+    { title: "Sewer repair", icon: "trash" },
+    { title: "Commercial plumbing", icon: "building" },
+    { title: "Contract plumbing", icon: "building" },
+    { title: "Emergency Services", icon: "clock" },
+    { title: "Plumbing Inspection", icon: "clipboard" },
+    { title: "Plumbing Maintenance", icon: "gear" },
+    { title: "Housing Plumbing Contractor", icon: "house" },
+    { title: "Kitchen Plumbing", icon: "kitchen" },
+    { title: "Solar Installation", icon: "sun" },
 ];
 
 function slugify(text) {
@@ -71,7 +71,7 @@ const featuredServices = services.slice(0, 8);
              <div class="service-grid">
                 {featuredServices.map(service => (
                     <a href={`/services/${slugify(service.title)}`} class="service-link">
-                        <ServiceCard title={service.title} icon="wrench" />
+                        <ServiceCard title={service.title} icon={service.icon} />
                     </a>
                 ))}
              </div>

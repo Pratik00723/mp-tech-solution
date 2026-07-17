@@ -3,25 +3,25 @@ import Layout from '~/layouts/Layout.astro';
 import ServiceCard from '~/components/ServiceCard.astro';
 
 const services = [
-    "Plumbing leak detection",
-    "Plumbing leak repair",
-    "Plumbing pipe repair",
-    "Shower installation",
-    "Tap installation",
-    "Toilet installation",
-    "Water heater installation",
-    "Water tank installation",
-    "Water tank repair",
-    "Drain cleaning",
-    "Sewer repair",
-    "Commercial plumbing",
-    "Contract plumbing",
-    "Emergency Services",
-    "Plumbing Inspection",
-    "Plumbing Maintenance",
-    "Housing Plumbing Contractor",
-    "Kitchen Plumbing",
-    "Solar Installation",
+    { title: "Plumbing leak detection", icon: "search" },
+    { title: "Plumbing leak repair", icon: "pipe" },
+    { title: "Plumbing pipe repair", icon: "pipe" },
+    { title: "Shower installation", icon: "shower" },
+    { title: "Tap installation", icon: "tap" },
+    { title: "Toilet installation", icon: "toilet" },
+    { title: "Water heater installation", icon: "flame" },
+    { title: "Water tank installation", icon: "tank" },
+    { title: "Water tank repair", icon: "tank" },
+    { title: "Drain cleaning", icon: "trash" },
+    { title: "Sewer repair", icon: "trash" },
+    { title: "Commercial plumbing", icon: "building" },
+    { title: "Contract plumbing", icon: "building" },
+    { title: "Emergency Services", icon: "clock" },
+    { title: "Plumbing Inspection", icon: "clipboard" },
+    { title: "Plumbing Maintenance", icon: "gear" },
+    { title: "Housing Plumbing Contractor", icon: "house" },
+    { title: "Kitchen Plumbing", icon: "kitchen" },
+    { title: "Solar Installation", icon: "sun" },
 ];
 
 function slugify(text) {
@@ -47,8 +47,8 @@ function slugify(text) {
         <section class="services-list">
              <div class="service-grid">
                 {services.map(service => (
-                    <a href={`/services/${slugify(service)}`} class="service-link">
-                        <ServiceCard title={service} icon="wrench" />
+                    <a href={`/services/${slugify(service.title)}`} class="service-link">
+                        <ServiceCard title={service.title} icon={service.icon} />
                     </a>
                 ))}
              </div>

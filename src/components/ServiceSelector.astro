@@ -1,0 +1,370 @@
+---
+// ServiceSelector.astro - Interactive service filter by problem type
+import Icon from '~/components/Icon.astro';
+
+interface ServiceCategory {
+  id: string;
+  label: string;
+  icon: string;
+  services: string[];
+}
+
+const categories: ServiceCategory[] = [
+  {
+    id: 'leaks',
+    label: 'Leaks & Detection',
+    icon: 'search',
+    services: ['Plumbing leak detection', 'Plumbing leak repair'],
+  },
+  {
+    id: 'pipes',
+    label: 'Pipes & Repairs',
+    icon: 'pipe',
+    services: ['Plumbing pipe repair', 'Repiping services'],
+  },
+  {
+    id: 'fixtures',
+    label: 'Fixtures & Installation',
+    icon: 'tap',
+    services: ['Tap installation', 'Shower installation', 'Toilet installation', 'Kitchen Plumbing'],
+  },
+  {
+    id: 'water',
+    label: 'Water Systems',
+    icon: 'tank',
+    services: ['Water tank installation', 'Water tank repair', 'Water heater installation', 'Water heater repair', 'Solar Installation'],
+  },
+  {
+    id: 'drain',
+    label: 'Drains & Sewers',
+    icon: 'trash',
+    services: ['Drain cleaning', 'Sewer repair'],
+  },
+  {
+    id: 'commercial',
+    label: 'Commercial',
+    icon: 'building',
+    services: ['Commercial plumbing', 'Contract plumbing', 'Housing Plumbing Contractor'],
+  },
+  {
+    id: 'emergency',
+    label: 'Emergency Services',
+    icon: 'clock',
+    services: ['Emergency services', 'Emergency plumbing'],
+  },
+  {
+    id: 'maintenance',
+    label: 'Maintenance & Inspection',
+    icon: 'gear',
+    services: ['Plumbing maintenance', 'Plumbing inspection'],
+  },
+];
+
+function slugify(text: string): string {
+  return text.toString().toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^\w\-]+/g, '')
+    .replace(/\-\-+/g, '-')
+    .replace(/^-+/, '')
+    .replace(/-+$/, '');
+}
+---
+
+<section class="service-selector">
+  <div class="selector-container">
+    <h2>Find Your Solution</h2>
+    <p class="subtitle">Select your plumbing problem to explore our services</p>
+
+    <div class="category-grid" id="categoryGrid">
+      {categories.map((category) => (
+        <button
+          class="category-btn"
+          data-category={category.id}
+          data-services={JSON.stringify(category.services)}
+          aria-label={`Select ${category.label}`}
+        >
+          <div class="btn-icon">
+            <Icon name={category.icon} />
+          </div>
+          <span class="btn-label">{category.label}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="results-container" id="resultsContainer" style="display: none;">
+      <h3 id="resultsTitle">Services for <span id="selectedCategory"></span></h3>
+      <div class="service-results" id="serviceResults"></div>
+      <button class="reset-btn" id="resetBtn">← Back to Categories</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initServiceSelector() {
+    const categoryGrid = document.getElementById('categoryGrid');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const serviceResults = document.getElementById('serviceResults');
+    const selectedCategorySpan = document.getElementById('selectedCategory');
+    const resetBtn = document.getElementById('resetBtn');
+    const categoryButtons = document.querySelectorAll('.category-btn');
+
+    if (!categoryGrid || !resultsContainer) return;
+
+    // All services for reference
+    const allServices = [
+      'Plumbing leak detection',
+      'Plumbing leak repair',
+      'Plumbing pipe repair',
+      'Shower installation',
+      'Tap installation',
+      'Toilet installation',
+      'Water heater installation',
+      'Water tank installation',
+      'Water tank repair',
+      'Drain cleaning',
+      'Sewer repair',
+      'Commercial plumbing',
+      'Contract plumbing',
+      'Emergency Services',
+      'Plumbing Inspection',
+      'Plumbing Maintenance',
+      'Housing Plumbing Contractor',
+      'Kitchen Plumbing',
+      'Solar Installation',
+    ];
+
+    function slugify(text: string): string {
+      return text.toString().toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[^\w\-]+/g, '')
+        .replace(/\-\-+/g, '-')
+        .replace(/^-+/, '')
+        .replace(/-+$/, '');
+    }
+
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const categoryId = btn.getAttribute('data-category');
+        const categoryLabel = btn.querySelector('.btn-label')?.textContent || 'Services';
+        const servicesJson = btn.getAttribute('data-services');
+        const services = JSON.parse(servicesJson || '[]');
+
+        selectedCategorySpan.textContent = categoryLabel.toLowerCase();
+
+        // Clear previous results
+        serviceResults.innerHTML = '';
+
+        // Add service cards
+        services.forEach((service: string) => {
+          const link = document.createElement('a');
+          link.href = `/services/${slugify(service)}`;
+          link.className = 'service-result-item';
+          link.innerHTML = `
+            <span class="service-name">${service}</span>
+            <span class="service-arrow">→</span>
+          `;
+          serviceResults.appendChild(link);
+        });
+
+        // Show results, hide grid
+        categoryGrid.style.display = 'none';
+        resultsContainer.style.display = 'block';
+
+        // Animate in
+        gsap.from('.service-result-item', {
+          opacity: 0,
+          y: 10,
+          duration: 0.3,
+          stagger: 0.05,
+          ease: 'power2.out',
+        });
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      categoryGrid.style.display = 'grid';
+      resultsContainer.style.display = 'none';
+      gsap.from('.category-btn', {
+        opacity: 0,
+        scale: 0.95,
+        duration: 0.3,
+        stagger: 0.05,
+        ease: 'back.out',
+      });
+    });
+  }
+
+  // Initialize on page load
+  document.addEventListener('astro:page-load', initServiceSelector);
+  document.addEventListener('DOMContentLoaded', initServiceSelector);
+</script>
+
+<style>
+  .service-selector {
+    padding: 4rem var(--padding-inline);
+    background: linear-gradient(135deg, rgba(27, 75, 102, 0.03) 0%, rgba(181, 101, 29, 0.03) 100%);
+    border-top: 2px solid var(--pipe-copper);
+    border-bottom: 2px solid var(--deep-water-blue);
+  }
+
+  .selector-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: var(--deep-water-blue);
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--ink-charcoal);
+    opacity: 0.8;
+    margin-bottom: 2.5rem;
+    font-size: 1.1rem;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .category-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: var(--warm-off-white);
+    border: 2px solid rgba(27, 75, 102, 0.2);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--font-display);
+    font-weight: 600;
+    min-height: 150px;
+    text-align: center;
+  }
+
+  .category-btn:hover {
+    border-color: var(--pipe-copper);
+    box-shadow: 0 8px 24px rgba(181, 101, 29, 0.15);
+    transform: translateY(-4px);
+  }
+
+  .category-btn:active {
+    transform: translateY(-2px);
+  }
+
+  .btn-icon {
+    color: var(--pipe-copper);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .btn-label {
+    font-size: 0.95rem;
+    color: var(--ink-charcoal);
+    line-height: 1.3;
+  }
+
+  .results-container h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--deep-water-blue);
+  }
+
+  .service-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .service-result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background-color: white;
+    border: 1px solid rgba(27, 75, 102, 0.15);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--ink-charcoal);
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--pipe-copper);
+  }
+
+  .service-result-item:hover {
+    border-color: var(--pipe-copper);
+    box-shadow: 0 4px 12px rgba(27, 75, 102, 0.1);
+    transform: translateX(4px);
+  }
+
+  .service-name {
+    font-weight: 600;
+    font-family: var(--font-display);
+  }
+
+  .service-arrow {
+    color: var(--pipe-copper);
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .service-result-item:hover .service-arrow {
+    opacity: 1;
+  }
+
+  .reset-btn {
+    padding: 0.75rem 1.5rem;
+    background-color: rgba(27, 75, 102, 0.1);
+    border: 1px solid var(--deep-water-blue);
+    border-radius: 6px;
+    color: var(--deep-water-blue);
+    font-family: var(--font-display);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .reset-btn:hover {
+    background-color: var(--deep-water-blue);
+    color: var(--warm-off-white);
+  }
+
+  @media (max-width: 768px) {
+    .category-grid {
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+    }
+
+    .category-btn {
+      min-height: 120px;
+      padding: 1rem;
+    }
+
+    .service-results {
+      grid-template-columns: 1fr;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+    }
+  }
+</style>

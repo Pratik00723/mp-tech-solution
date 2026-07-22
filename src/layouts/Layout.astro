@@ -78,7 +78,14 @@ const siteName = "M.P. Tech Solution";
 
 	gsap.registerPlugin(ScrollTrigger);
 
+	function prefersReducedMotion() {
+		return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	}
+
 	function initScrollAnimations() {
+		// Skip GSAP animations when user prefers reduced motion
+		if (prefersReducedMotion()) return;
+
 		const serviceLinks = gsap.utils.toArray('.service-link');
 		if (!serviceLinks.length) return;
 
@@ -98,6 +105,89 @@ const siteName = "M.P. Tech Solution";
 		});
 	}
 
-	document.addEventListener('astro:page-load', initScrollAnimations);
-	document.addEventListener('DOMContentLoaded', initScrollAnimations);
+	// Initialize page transitions
+	function initPageTransitions() {
+		if (prefersReducedMotion()) return;
+
+		// Fade in on page load
+		gsap.from('main', {
+			opacity: 0,
+			duration: 0.4,
+			ease: 'power2.out',
+		});
+
+		// Fade out before page leave
+		document.addEventListener('astro:before-preparation', async () => {
+			await gsap.to('main', {
+				opacity: 0,
+				duration: 0.2,
+				ease: 'power2.in',
+			});
+		});
+
+		// Scroll to top on page load (smooth)
+		gsap.to(window, {
+			scrollTo: { y: 0 },
+			duration: 0.3,
+			ease: 'power2.out',
+		});
+	}
+
+	// Parallax scroll effect for hero sections
+	function initParallaxEffects() {
+		if (prefersReducedMotion()) return;
+
+		const heroSections = gsap.utils.toArray('[data-parallax]') as HTMLElement[];
+		heroSections.forEach((section) => {
+			gsap.to(section, {
+				y: (i, target) => -window.innerHeight * 0.2,
+				scrollTrigger: {
+					trigger: target,
+					start: 'top bottom',
+					end: 'bottom top',
+					scrub: 1,
+					markers: false,
+				},
+			});
+		});
+	}
+
+	// Counter animations for stats
+	function initCounters() {
+		if (prefersReducedMotion()) return;
+
+		const counters = gsap.utils.toArray('[data-count]') as HTMLElement[];
+		counters.forEach((counter) => {
+			const target = parseInt(counter.getAttribute('data-count') || '0');
+			const obj = { value: 0 };
+
+			gsap.to(obj, {
+				value: target,
+				duration: 2.5,
+				ease: 'power2.out',
+				scrollTrigger: {
+					trigger: counter,
+					start: 'top 80%',
+					toggleActions: 'play none none none',
+				},
+				onUpdate: () => {
+					counter.textContent = Math.round(obj.value).toString();
+				},
+			});
+		});
+	}
+
+	document.addEventListener('astro:page-load', () => {
+		initScrollAnimations();
+		initPageTransitions();
+		initParallaxEffects();
+		initCounters();
+	});
+
+	document.addEventListener('DOMContentLoaded', () => {
+		initScrollAnimations();
+		initPageTransitions();
+		initParallaxEffects();
+		initCounters();
+	});
 </script>

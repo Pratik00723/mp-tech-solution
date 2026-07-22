@@ -1,0 +1,262 @@
+---
+// FAQ Accordion Component with smooth animations and accessibility
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+const defaultFAQs: FAQItem[] = [
+  {
+    question: "What areas do you serve?",
+    answer: "We provide reliable plumbing services across Lalitpur, Kathmandu, Pokhara, and the surrounding Kathmandu Valley. Contact us to confirm service availability in your area."
+  },
+  {
+    question: "Do you offer emergency plumbing services?",
+    answer: "Yes! Our emergency plumbing team is available 24/7. Call +977 985-1110441 for urgent plumbing issues like burst pipes, severe leaks, or blocked drains."
+  },
+  {
+    question: "How quickly can you respond to emergencies?",
+    answer: "We aim to respond to emergency calls within 30-45 minutes in Lalitpur and Kathmandu. Response times may vary based on location and traffic conditions."
+  },
+  {
+    question: "What payment methods do you accept?",
+    answer: "We accept cash, bank transfers, and mobile payments (Khalti, esewa). Payment is typically due upon completion of service unless other arrangements are made."
+  },
+  {
+    question: "Do you provide warranty on work?",
+    answer: "Yes, we stand behind our work. Most services come with a warranty period. Details vary by service type—ask our technicians for specific warranty information."
+  },
+  {
+    question: "How can I schedule a service?",
+    answer: "You can call us at +977 985-1110441, email mpbaburaza@gmail.com, or use our contact form on this website. We'll confirm your appointment and provide a service window."
+  },
+];
+
+interface Props {
+  items?: FAQItem[];
+}
+
+const { items = defaultFAQs } = Astro.props;
+---
+
+<section class="faq-section">
+  <div class="faq-container">
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+    <p class="faq-subtitle">Find answers to common questions about our plumbing services</p>
+
+    <div class="faq-accordion" id="faqAccordion" role="region" aria-label="Frequently asked questions">
+      {items.map((item, index) => (
+        <div class="faq-item" key={index}>
+          <button
+            class="faq-trigger"
+            id={`faq-trigger-${index}`}
+            aria-expanded="false"
+            aria-controls={`faq-content-${index}`}
+          >
+            <span class="faq-question">{item.question}</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div
+            class="faq-content"
+            id={`faq-content-${index}`}
+            role="region"
+            aria-labelledby={`faq-trigger-${index}`}
+            hidden
+          >
+            <div class="faq-answer">{item.answer}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    padding: var(--space-20) var(--padding-inline);
+    background: linear-gradient(135deg, rgba(27, 75, 102, 0.02) 0%, rgba(181, 101, 29, 0.02) 100%);
+  }
+
+  .faq-container {
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+
+  .faq-title {
+    text-align: center;
+    color: var(--deep-water-blue);
+    margin-bottom: var(--space-4);
+    font-size: var(--text-3xl);
+  }
+
+  .faq-subtitle {
+    text-align: center;
+    color: var(--ink-charcoal);
+    opacity: 0.7;
+    margin-bottom: var(--space-16);
+    font-size: var(--text-lg);
+  }
+
+  .faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .faq-item {
+    background: white;
+    border: 1px solid rgba(27, 75, 102, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .faq-item:hover {
+    border-color: var(--pipe-copper);
+    box-shadow: 0 4px 12px rgba(181, 101, 29, 0.1);
+  }
+
+  .faq-trigger {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4) var(--space-6);
+    background: white;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-base);
+    color: var(--deep-water-blue);
+    text-align: left;
+    transition: all 0.3s ease;
+  }
+
+  .faq-trigger:hover {
+    background: rgba(27, 75, 102, 0.02);
+    color: var(--pipe-copper);
+  }
+
+  .faq-trigger:focus {
+    outline: 2px solid var(--pipe-copper);
+    outline-offset: -2px;
+  }
+
+  .faq-question {
+    flex: 1;
+    margin-right: var(--space-4);
+  }
+
+  .faq-icon {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--pipe-copper);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+  }
+
+  .faq-trigger[aria-expanded="true"] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-content {
+    overflow: hidden;
+    transition: all 0.3s ease;
+    max-height: 0;
+  }
+
+  .faq-content:not([hidden]) {
+    max-height: 500px;
+    border-top: 1px solid rgba(27, 75, 102, 0.1);
+  }
+
+  .faq-answer {
+    padding: var(--space-4) var(--space-6);
+    color: var(--ink-charcoal);
+    line-height: 1.6;
+    font-size: var(--text-base);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item,
+    .faq-trigger,
+    .faq-icon,
+    .faq-content {
+      transition: none;
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .faq-section {
+      padding: var(--space-16) var(--padding-inline);
+    }
+
+    .faq-title {
+      font-size: var(--text-2xl);
+    }
+
+    .faq-trigger {
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-sm);
+    }
+
+    .faq-answer {
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-sm);
+    }
+  }
+</style>
+
+<script>
+  function initFAQAccordion() {
+    const accordion = document.getElementById('faqAccordion');
+    if (!accordion) return;
+
+    const triggers = accordion.querySelectorAll('.faq-trigger');
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        const contentId = trigger.getAttribute('aria-controls');
+        const content = document.getElementById(contentId);
+
+        // Close all other items
+        triggers.forEach((otherTrigger) => {
+          if (otherTrigger !== trigger) {
+            otherTrigger.setAttribute('aria-expanded', 'false');
+            const otherId = otherTrigger.getAttribute('aria-controls');
+            const otherContent = document.getElementById(otherId);
+            if (otherContent) {
+              otherContent.setAttribute('hidden', '');
+            }
+          }
+        });
+
+        // Toggle current item
+        if (isExpanded) {
+          trigger.setAttribute('aria-expanded', 'false');
+          if (content) content.setAttribute('hidden', '');
+        } else {
+          trigger.setAttribute('aria-expanded', 'true');
+          if (content) content.removeAttribute('hidden');
+        }
+      });
+
+      // Keyboard support
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          trigger.click();
+        }
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initFAQAccordion);
+  document.addEventListener('DOMContentLoaded', initFAQAccordion);
+</script>

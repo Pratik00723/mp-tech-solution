@@ -2,9 +2,9 @@
 ---
 interface Props {
     name: string;
-    className?: string;
+    class?: string;
 }
-const { name, className } = Astro.props;
+const { name, class: className } = Astro.props;
 
 const icons = {
     wrench: `

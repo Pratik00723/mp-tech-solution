@@ -7,16 +7,29 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "server": "tsx watch server/server.ts",
+    "server:build": "tsc --project server/tsconfig.json"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.3",
-    "astro": "^4.11.0",
-    "gsap": "^3.12.5"
+    "astro": "^7.0.0",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2",
+    "gsap": "^3.12.5",
+    "nodemailer": "^6.9.7",
+    "sqlite3": "^5.1.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.8.1",
+    "@types/cors": "^2.8.14",
     "@types/csv-parse": "^1.1.12",
+    "@types/express": "^4.17.17",
+    "@types/node": "^20.3.1",
+    "@types/nodemailer": "^6.4.10",
+    "tsx": "^3.13.0",
     "typescript": "^5.5.3"
   }
 }

@@ -1,0 +1,563 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import { getServices } from '~/lib/data.ts';
+
+const services = await getServices();
+---
+
+<Layout
+  title="Book Appointment | M.P. Tech Solution"
+  description="Schedule your plumbing service appointment online. Choose your preferred date and time."
+>
+  <main class="booking-page">
+    <section class="booking-hero">
+      <h1>Book Your Appointment</h1>
+      <p>Schedule your plumbing service at your convenience</p>
+    </section>
+
+    <section class="booking-form-section">
+      <div class="booking-container">
+        <form class="booking-form" id="bookingForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder="John Doe"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+                placeholder="+977 98..."
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="john@example.com"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="location">Location *</label>
+              <input
+                type="text"
+                id="location"
+                name="location"
+                required
+                placeholder="Kathmandu, Lalitpur, etc."
+              />
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="service">Service Required *</label>
+            <select id="service" name="service" required>
+              <option value="">Select a service...</option>
+              {services.map((service) => (
+                <option value={service}>{service}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="preferred_date">Preferred Date *</label>
+              <input
+                type="date"
+                id="preferred_date"
+                name="preferred_date"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="preferred_time">Preferred Time *</label>
+              <select id="preferred_time" name="preferred_time" required>
+                <option value="">Select time...</option>
+                <option value="08:00">8:00 AM</option>
+                <option value="09:00">9:00 AM</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="15:00">3:00 PM</option>
+                <option value="16:00">4:00 PM</option>
+                <option value="17:00">5:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="notes">Additional Notes (Optional)</label>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="4"
+              placeholder="Any specific requirements or details about your plumbing issue..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Book Appointment
+          </button>
+
+          <p class="form-note">
+            We'll contact you within 24 hours to confirm your appointment.
+            For urgent issues, call <a href="tel:+9779851110441">+977 985-1110441</a>
+          </p>
+        </form>
+
+        <div class="success-message" id="successMessage" style="display: none;">
+          <div class="success-icon">✓</div>
+          <h2>Booking Confirmed!</h2>
+          <p>Thank you for choosing M.P. Tech Solution.</p>
+          <p class="success-details" id="successDetails"></p>
+          <p>We've sent a confirmation email to <span id="confirmEmail"></span></p>
+          <p class="contact-note">
+            Our team will contact you shortly to confirm your appointment.
+          </p>
+          <button class="back-btn" onclick="location.reload()">
+            Book Another Appointment
+          </button>
+        </div>
+      </div>
+
+      <div class="booking-info">
+        <div class="info-card">
+          <h3>Why Book Online?</h3>
+          <ul>
+            <li>✓ Choose your preferred date and time</li>
+            <li>✓ Instant confirmation email</li>
+            <li>✓ No phone calls needed</li>
+            <li>✓ Available 24/7</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>What Happens Next?</h3>
+          <ol>
+            <li>Submit your booking request</li>
+            <li>Receive confirmation email</li>
+            <li>Our team contacts you within 24 hours</li>
+            <li>We confirm your appointment</li>
+            <li>Expert plumber arrives on time</li>
+          </ol>
+        </div>
+
+        <div class="info-card emergency">
+          <h3>Need Emergency Service?</h3>
+          <p>For urgent plumbing issues, call us directly:</p>
+          <a href="tel:+9779851110441" class="emergency-phone">
+            +977 985-1110441
+          </a>
+          <p class="small">Available 24/7 for emergencies</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  const API_BASE = import.meta.env.PUBLIC_API_URL || 'http://localhost:5000/api';
+
+  const bookingForm = document.getElementById('bookingForm') as HTMLFormElement;
+  const successMessage = document.getElementById('successMessage');
+  const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement;
+
+  // Set minimum date to today
+  const dateInput = document.getElementById('preferred_date') as HTMLInputElement;
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+
+  bookingForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Disable submit button
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+
+    const formData = new FormData(bookingForm);
+    const data = {
+      name: formData.get('name'),
+      email: formData.get('email'),
+      phone: formData.get('phone'),
+      location: formData.get('location'),
+      service: formData.get('service'),
+      preferred_date: formData.get('preferred_date'),
+      preferred_time: formData.get('preferred_time'),
+      notes: formData.get('notes') || '',
+    };
+
+    try {
+      const response = await fetch(`${API_BASE}/bookings`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        // Hide form and show success message
+        bookingForm.style.display = 'none';
+        successMessage!.style.display = 'block';
+
+        // Format date and time for display
+        const date = new Date(data.preferred_date as string);
+        const dateStr = date.toLocaleDateString('en-US', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        });
+
+        document.getElementById('successDetails')!.textContent =
+          `${data.service} on ${dateStr} at ${data.preferred_time}`;
+        document.getElementById('confirmEmail')!.textContent = data.email as string;
+
+        // Scroll to success message
+        successMessage?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        alert('Error: ' + result.message);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Book Appointment';
+      }
+    } catch (error) {
+      console.error('Error submitting booking:', error);
+      alert('Failed to submit booking. Please try again or call us directly.');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Book Appointment';
+    }
+  });
+</script>
+
+<style>
+  .booking-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  }
+
+  .booking-hero {
+    background: linear-gradient(135deg, var(--deep-water-blue) 0%, #0d3a52 100%);
+    color: white;
+    padding: 4rem var(--padding-inline);
+    text-align: center;
+  }
+
+  .booking-hero h1 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .booking-hero p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+  }
+
+  .booking-form-section {
+    padding: 4rem var(--padding-inline);
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .booking-container {
+    background: white;
+    border-radius: 16px;
+    padding: 3rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+
+  .booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .form-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--deep-water-blue);
+    font-size: 0.95rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.875rem;
+    border: 1px solid rgba(27, 75, 102, 0.2);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--pipe-copper);
+    box-shadow: 0 0 0 3px rgba(181, 101, 29, 0.1);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .submit-btn {
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--deep-water-blue) 0%, #0d3a52 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(27, 75, 102, 0.3);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .form-note {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--ink-charcoal);
+    opacity: 0.7;
+    margin: 1rem 0 0 0;
+  }
+
+  .form-note a {
+    color: var(--pipe-copper);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .form-note a:hover {
+    text-decoration: underline;
+  }
+
+  /* Success Message */
+  .success-message {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .success-icon {
+    font-size: 4rem;
+    color: #4caf50;
+    margin-bottom: 1rem;
+    animation: success-pop 0.6s ease;
+  }
+
+  @keyframes success-pop {
+    0% {
+      transform: scale(0) rotate(-45deg);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.2) rotate(5deg);
+    }
+    100% {
+      transform: scale(1) rotate(0);
+      opacity: 1;
+    }
+  }
+
+  .success-message h2 {
+    color: var(--deep-water-blue);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .success-message p {
+    color: var(--ink-charcoal);
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .success-details {
+    font-weight: 600;
+    color: var(--pipe-copper);
+    font-size: 1.1rem;
+    margin: 1.5rem 0;
+  }
+
+  .contact-note {
+    background: rgba(181, 101, 29, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--pipe-copper);
+    margin: 1.5rem 0;
+  }
+
+  .back-btn {
+    margin-top: 2rem;
+    padding: 0.875rem 2rem;
+    background: white;
+    color: var(--deep-water-blue);
+    border: 2px solid var(--deep-water-blue);
+    border-radius: 8px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .back-btn:hover {
+    background: var(--deep-water-blue);
+    color: white;
+  }
+
+  /* Info Cards */
+  .booking-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .info-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .info-card h3 {
+    color: var(--deep-water-blue);
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .info-card ul,
+  .info-card ol {
+    list-style-position: inside;
+    padding-left: 0;
+  }
+
+  .info-card li {
+    color: var(--ink-charcoal);
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .info-card.emergency {
+    background: linear-gradient(135deg, #B5651D 0%, #8B4513 100%);
+    color: white;
+  }
+
+  .info-card.emergency h3 {
+    color: white;
+  }
+
+  .info-card.emergency p {
+    color: white;
+    opacity: 0.9;
+  }
+
+  .emergency-phone {
+    display: inline-block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    margin: 1rem 0;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .emergency-phone:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+  }
+
+  .small {
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+
+  /* Responsive */
+  @media (max-width: 968px) {
+    .booking-form-section {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-info {
+      order: -1;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .booking-hero {
+      padding: 3rem var(--padding-inline);
+    }
+
+    .booking-hero h1 {
+      font-size: 2rem;
+    }
+
+    .booking-container {
+      padding: 2rem;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .booking-form-section {
+      padding: 2rem var(--padding-inline);
+    }
+  }
+</style>

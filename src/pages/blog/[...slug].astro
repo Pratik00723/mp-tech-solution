@@ -6,14 +6,14 @@ import Layout from '~/layouts/Layout.astro';
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
 	return posts.map((post) => ({
-		params: { slug: post.slug },
+		params: { slug: post.id },
 		props: post,
 	}));
 }
 type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
-const { Content } = await post.render();
+const { html } = post.rendered || { html: '' };
 ---
 
 <Layout title={post.data.title} description={post.data.description}>
@@ -23,8 +23,7 @@ const { Content } = await post.render();
                 <h1>{post.data.title}</h1>
                 <p>Published on: {post.data.publishDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
             </div>
-            <div class="content-body">
-                <Content />
+            <div class="content-body" set:html={html}>
             </div>
         </article>
     </main>

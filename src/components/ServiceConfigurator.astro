@@ -1,0 +1,421 @@
+---
+// Service Filter & Configurator Component
+// Allows users to filter and explore services interactively
+
+import { getServices } from '~/lib/data';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "Find Your Service", description = "Search and filter through our comprehensive plumbing services" } = Astro.props;
+
+const allServices = await getServices();
+
+function slugify(text: string) {
+  return text.toString().toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^\w\-]+/g, '')
+    .replace(/\-\-+/g, '-')
+    .replace(/^-+/, '')
+    .replace(/-+$/, '');
+}
+
+const categories = {
+  emergency: ['Emergency Services', 'Emergency Plumbing'],
+  installation: ['Shower Installation', 'Tap Installation', 'Toilet Installation', 'Water Heater Installation', 'Water Tank Installation', 'Solar Installation'],
+  repair: ['Plumbing Leak Detection', 'Plumbing Leak Repair', 'Plumbing Pipe Repair', 'Water Tank Repair', 'Sewer Repair'],
+  maintenance: ['Drain Cleaning', 'Plumbing Inspection', 'Plumbing Maintenance'],
+  commercial: ['Commercial Plumbing', 'Contract Plumbing', 'Housing Plumbing Contractor', 'Kitchen Plumbing'],
+};
+---
+
+<section class="service-configurator">
+  <div class="configurator-container">
+    <div class="configurator-header">
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </div>
+
+    <div class="configurator-content">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-category="all">
+          <span class="tab-icon">🔧</span>
+          All Services
+        </button>
+        <button class="filter-tab" data-category="emergency">
+          <span class="tab-icon">🚨</span>
+          Emergency
+        </button>
+        <button class="filter-tab" data-category="installation">
+          <span class="tab-icon">⚙️</span>
+          Installation
+        </button>
+        <button class="filter-tab" data-category="repair">
+          <span class="tab-icon">🔩</span>
+          Repair
+        </button>
+        <button class="filter-tab" data-category="maintenance">
+          <span class="tab-icon">🧹</span>
+          Maintenance
+        </button>
+        <button class="filter-tab" data-category="commercial">
+          <span class="tab-icon">🏢</span>
+          Commercial
+        </button>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="serviceSearchBox"
+          class="search-input"
+          placeholder="Search services..."
+          aria-label="Search services"
+        />
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+        {allServices.map((service) => (
+          <a href={`/services/${slugify(service)}`} class="service-item" data-service={service}>
+            <div class="service-item-inner">
+              <div class="service-icon">📌</div>
+              <h3>{service}</h3>
+              <p>Learn more about {service}</p>
+              <span class="service-arrow">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="no-results" id="noResults" style="display: none;">
+        <p>No services found matching your search.</p>
+        <button class="reset-btn" id="resetBtn">Reset Filters</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .service-configurator {
+    padding: var(--space-20) var(--padding-inline);
+    background: linear-gradient(135deg, rgba(27, 75, 102, 0.03) 0%, rgba(181, 101, 29, 0.03) 100%);
+  }
+
+  .configurator-container {
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+
+  .configurator-header {
+    text-align: center;
+    margin-bottom: var(--space-16);
+  }
+
+  .configurator-header h2 {
+    font-size: var(--text-3xl);
+    color: var(--deep-water-blue);
+    margin-bottom: var(--space-4);
+  }
+
+  .configurator-header p {
+    font-size: var(--text-lg);
+    color: var(--ink-charcoal);
+    opacity: 0.7;
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-12);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .filter-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: white;
+    border: 2px solid rgba(27, 75, 102, 0.2);
+    border-radius: 24px;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--deep-water-blue);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .filter-tab:hover {
+    border-color: var(--pipe-copper);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(181, 101, 29, 0.1);
+  }
+
+  .filter-tab.active {
+    background: var(--pipe-copper);
+    color: white;
+    border-color: var(--pipe-copper);
+  }
+
+  .tab-icon {
+    font-size: 1.2rem;
+  }
+
+  .search-box {
+    position: relative;
+    margin-bottom: var(--space-12);
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.875rem 2.5rem 0.875rem 1.25rem;
+    border: 2px solid rgba(27, 75, 102, 0.2);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    transition: all 0.3s ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--pipe-copper);
+    box-shadow: 0 0 0 3px rgba(181, 101, 29, 0.1);
+  }
+
+  .search-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+
+  .service-item {
+    position: relative;
+    text-decoration: none;
+    overflow: hidden;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid rgba(27, 75, 102, 0.1);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .service-item:hover {
+    border-color: var(--pipe-copper);
+    box-shadow: 0 8px 24px rgba(181, 101, 29, 0.15);
+    transform: translateY(-4px);
+  }
+
+  .service-item-inner {
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .service-item h3 {
+    font-size: var(--text-base);
+    color: var(--deep-water-blue);
+    margin-bottom: var(--space-2);
+    line-height: 1.3;
+  }
+
+  .service-item p {
+    font-size: var(--text-xs);
+    color: var(--ink-charcoal);
+    opacity: 0.6;
+    margin-bottom: var(--space-3);
+    flex-grow: 1;
+  }
+
+  .service-arrow {
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: all 0.3s ease;
+    color: var(--pipe-copper);
+    font-weight: bold;
+  }
+
+  .service-item:hover .service-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .no-results {
+    text-align: center;
+    padding: var(--space-12);
+    color: var(--ink-charcoal);
+  }
+
+  .no-results p {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-6);
+    opacity: 0.7;
+  }
+
+  .reset-btn {
+    padding: 0.75rem 2rem;
+    background: var(--deep-water-blue);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .reset-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(27, 75, 102, 0.3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .filter-tab,
+    .service-item,
+    .service-item-inner,
+    .search-input,
+    .reset-btn {
+      transition: none;
+    }
+
+    .service-item:hover {
+      transform: none;
+    }
+
+    .service-arrow {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .service-configurator {
+      padding: var(--space-16) var(--padding-inline);
+    }
+
+    .configurator-header h2 {
+      font-size: var(--text-2xl);
+    }
+
+    .filter-tabs {
+      gap: var(--space-2);
+    }
+
+    .filter-tab {
+      padding: 0.5rem 1rem;
+      font-size: var(--text-xs);
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .service-item-inner {
+      padding: var(--space-4);
+    }
+
+    .service-icon {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+<script>
+  function initServiceConfigurator() {
+    const categoryMap: Record<string, string[]> = {
+      emergency: ['Emergency Services', 'Emergency Plumbing'],
+      installation: ['Shower Installation', 'Tap Installation', 'Toilet Installation', 'Water Heater Installation', 'Water Tank Installation', 'Solar Installation'],
+      repair: ['Plumbing Leak Detection', 'Plumbing Leak Repair', 'Plumbing Pipe Repair', 'Water Tank Repair', 'Sewer Repair'],
+      maintenance: ['Drain Cleaning', 'Plumbing Inspection', 'Plumbing Maintenance'],
+      commercial: ['Commercial Plumbing', 'Contract Plumbing', 'Housing Plumbing Contractor', 'Kitchen Plumbing'],
+    };
+
+    const tabs = document.querySelectorAll('.filter-tab');
+    const searchBox = document.getElementById('serviceSearchBox') as HTMLInputElement;
+    const servicesGrid = document.getElementById('servicesGrid') as HTMLElement;
+    const noResults = document.getElementById('noResults') as HTMLElement;
+    const resetBtn = document.getElementById('resetBtn') as HTMLElement;
+
+    if (!tabs.length || !searchBox || !servicesGrid) return;
+
+    let currentCategory = 'all';
+    let searchTerm = '';
+
+    function filterServices() {
+      const items = servicesGrid.querySelectorAll('.service-item');
+      let visibleCount = 0;
+
+      items.forEach((item) => {
+        const service = item.getAttribute('data-service') || '';
+        const matchesCategory =
+          currentCategory === 'all' ||
+          categoryMap[currentCategory]?.includes(service);
+        const matchesSearch =
+          searchTerm === '' ||
+          service.toLowerCase().includes(searchTerm.toLowerCase());
+
+        const shouldShow = matchesCategory && matchesSearch;
+        item.style.display = shouldShow ? 'block' : 'none';
+        if (shouldShow) visibleCount++;
+      });
+
+      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    // Tab filtering
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentCategory = tab.getAttribute('data-category') || 'all';
+        filterServices();
+      });
+    });
+
+    // Search filtering
+    searchBox.addEventListener('input', (e) => {
+      searchTerm = (e.target as HTMLInputElement).value;
+      filterServices();
+    });
+
+    // Reset button
+    resetBtn.addEventListener('click', () => {
+      currentCategory = 'all';
+      searchTerm = '';
+      searchBox.value = '';
+      tabs.forEach((t) => t.classList.remove('active'));
+      tabs[0]?.classList.add('active');
+      filterServices();
+    });
+  }
+
+  document.addEventListener('astro:page-load', initServiceConfigurator);
+  document.addEventListener('DOMContentLoaded', initServiceConfigurator);
+</script>

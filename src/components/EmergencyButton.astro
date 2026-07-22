@@ -1,0 +1,464 @@
+---
+// EmergencyButton.astro - Sticky emergency plumbing call button
+---
+
+<div class="emergency-button-container" id="emergencyContainer">
+  <button class="emergency-btn" id="emergencyBtn" aria-label="Call for emergency plumbing">
+    <span class="emergency-icon">📞</span>
+    <span class="emergency-text">EMERGENCY CALL</span>
+  </button>
+
+  <!-- Emergency Modal -->
+  <div class="emergency-modal" id="emergencyModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
+
+      <div class="modal-header">
+        <h2>Emergency Plumbing</h2>
+        <p class="modal-subtitle">We're here to help. Available 24/7</p>
+      </div>
+
+      <form class="emergency-form" id="emergencyForm">
+        <div class="form-group">
+          <label for="emergency-name">Your Name</label>
+          <input
+            type="text"
+            id="emergency-name"
+            name="name"
+            required
+            placeholder="Full name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="emergency-phone">Phone Number</label>
+          <input
+            type="tel"
+            id="emergency-phone"
+            name="phone"
+            required
+            placeholder="+977 98..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="emergency-location">Location</label>
+          <input
+            type="text"
+            id="emergency-location"
+            name="location"
+            required
+            placeholder="Kathmandu, Lalitpur, etc."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="emergency-service">What's the Problem?</label>
+          <select id="emergency-service" name="service" required>
+            <option value="">Select an issue...</option>
+            <option value="Burst pipe">Burst Pipe</option>
+            <option value="Severe leak">Severe Leak</option>
+            <option value="No water">No Water</option>
+            <option value="Blocked drain">Blocked Drain</option>
+            <option value="Sewer backup">Sewer Backup</option>
+            <option value="Other">Other Emergency</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="emergency-message">Details</label>
+          <textarea
+            id="emergency-message"
+            name="message"
+            rows="3"
+            placeholder="Briefly describe the emergency..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit & Call</button>
+        <p class="form-note">Or call directly: <a href="tel:+9779851110441">+977 985-1110441</a></p>
+      </form>
+
+      <div class="success-message" id="successMessage" style="display: none;">
+        <div class="success-icon">✓</div>
+        <h3>Request Received!</h3>
+        <p>Our emergency team is responding now.</p>
+        <p class="call-note">Calling <span id="callPhone"></span></p>
+        <button class="close-success-btn" id="closeSuccess">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay"></div>
+</div>
+
+<script>
+  function initEmergencyButton() {
+    const emergencyBtn = document.getElementById('emergencyBtn');
+    const emergencyModal = document.getElementById('emergencyModal');
+    const emergencyForm = document.getElementById('emergencyForm');
+    const closeModal = document.getElementById('closeModal');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const successMessage = document.getElementById('successMessage');
+    const closeSuccess = document.getElementById('closeSuccess');
+    const callPhone = document.getElementById('callPhone');
+
+    if (!emergencyBtn || !emergencyModal) return;
+
+    function openModal() {
+      emergencyModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      gsap.from('.modal-content', {
+        opacity: 0,
+        scale: 0.95,
+        duration: 0.3,
+        ease: 'back.out',
+      });
+    }
+
+    function closeModals() {
+      emergencyModal.classList.remove('active');
+      document.body.style.overflow = '';
+      successMessage.style.display = 'none';
+      emergencyForm.style.display = 'block';
+      (emergencyForm as HTMLFormElement).reset();
+    }
+
+    emergencyBtn.addEventListener('click', openModal);
+    closeModal.addEventListener('click', closeModals);
+    modalOverlay.addEventListener('click', closeModals);
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && emergencyModal.classList.contains('active')) {
+        closeModals();
+      }
+    });
+
+    emergencyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = {
+        name: (document.getElementById('emergency-name') as HTMLInputElement).value,
+        phone: (document.getElementById('emergency-phone') as HTMLInputElement).value,
+        email: (document.getElementById('emergency-name') as HTMLInputElement).value + '@emergency.local', // Placeholder
+        location: (document.getElementById('emergency-location') as HTMLInputElement).value,
+        service: (document.getElementById('emergency-service') as HTMLSelectElement).value,
+        message: (document.getElementById('emergency-message') as HTMLTextAreaElement).value,
+      };
+
+      try {
+        const response = await fetch(`${import.meta.env.PUBLIC_API_URL || 'http://localhost:5000/api'}/submissions/emergency-call`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData),
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Show success message
+          emergencyForm.style.display = 'none';
+          successMessage.style.display = 'block';
+          callPhone.textContent = formData.phone;
+
+          // Trigger phone call
+          window.location.href = `tel:${formData.phone}`;
+
+          // Auto close after 5 seconds
+          setTimeout(() => {
+            closeModals();
+          }, 5000);
+        } else {
+          alert('Error: ' + result.message);
+        }
+      } catch (error) {
+        console.error('Error submitting emergency call:', error);
+        alert('Failed to submit emergency call. Please call directly: +977 985-1110441');
+      }
+    });
+
+    closeSuccess.addEventListener('click', closeModals);
+  }
+
+  // Initialize on page load
+  document.addEventListener('astro:page-load', initEmergencyButton);
+  document.addEventListener('DOMContentLoaded', initEmergencyButton);
+</script>
+
+<style>
+  .emergency-button-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 998;
+  }
+
+  .emergency-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, #B5651D 0%, #8B4513 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(181, 101, 29, 0.4);
+    transition: all 0.3s ease;
+    animation: pulse-emergency 2s ease-in-out infinite;
+  }
+
+  .emergency-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(181, 101, 29, 0.6);
+  }
+
+  .emergency-btn:active {
+    transform: translateY(-2px);
+  }
+
+  .emergency-icon {
+    font-size: 1.2rem;
+  }
+
+  @keyframes pulse-emergency {
+    0%, 100% {
+      box-shadow: 0 8px 24px rgba(181, 101, 29, 0.4);
+    }
+    50% {
+      box-shadow: 0 12px 32px rgba(181, 101, 29, 0.7);
+    }
+  }
+
+  /* Modal Styles */
+  .emergency-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 999;
+  }
+
+  .emergency-modal.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .emergency-modal.active .modal-overlay {
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-content {
+    position: relative;
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--ink-charcoal);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .modal-close:hover {
+    transform: rotate(90deg);
+  }
+
+  .modal-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-header h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+    color: var(--deep-water-blue);
+  }
+
+  .modal-subtitle {
+    color: var(--pipe-copper);
+    font-weight: 600;
+  }
+
+  .emergency-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--deep-water-blue);
+    font-size: 0.95rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.75rem;
+    border: 1px solid rgba(27, 75, 102, 0.2);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--pipe-copper);
+    box-shadow: 0 0 0 3px rgba(181, 101, 29, 0.1);
+  }
+
+  .submit-btn {
+    padding: 0.875rem;
+    background: linear-gradient(135deg, var(--deep-water-blue) 0%, #0d3a52 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(27, 75, 102, 0.2);
+  }
+
+  .form-note {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--ink-charcoal);
+    opacity: 0.7;
+    margin: 0;
+  }
+
+  .form-note a {
+    color: var(--pipe-copper);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .form-note a:hover {
+    text-decoration: underline;
+  }
+
+  /* Success Message */
+  .success-message {
+    text-align: center;
+  }
+
+  .success-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: success-check 0.6s ease;
+  }
+
+  @keyframes success-check {
+    0% {
+      transform: scale(0) rotate(-45deg);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1) rotate(0);
+      opacity: 1;
+    }
+  }
+
+  .success-message h3 {
+    font-size: 1.5rem;
+    color: var(--deep-water-blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .success-message p {
+    color: var(--ink-charcoal);
+    margin-bottom: 0.5rem;
+  }
+
+  .call-note {
+    font-weight: 600;
+    color: var(--pipe-copper);
+    margin: 1rem 0;
+    font-size: 1.1rem;
+  }
+
+  .close-success-btn {
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--deep-water-blue);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .close-success-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .emergency-button-container {
+      bottom: 1rem;
+      right: 1rem;
+    }
+
+    .emergency-btn {
+      padding: 0.875rem 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .modal-content {
+      padding: 1.5rem;
+    }
+  }
+</style>

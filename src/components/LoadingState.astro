@@ -1,0 +1,165 @@
+---
+// Loading skeleton and spinner components
+interface Props {
+  type?: 'spinner' | 'skeleton-text' | 'skeleton-card' | 'skeleton-grid';
+  lines?: number;
+  className?: string;
+}
+
+const { type = 'spinner', lines = 3, className = '' } = Astro.props;
+---
+
+{type === 'spinner' && (
+  <div class={`loading-spinner ${className}`} role="status" aria-label="Loading">
+    <div class="spinner-ring"></div>
+    <div class="spinner-ring"></div>
+    <div class="spinner-ring"></div>
+  </div>
+)}
+
+{type === 'skeleton-text' && (
+  <div class={`skeleton-text ${className}`}>
+    {Array.from({ length: lines }).map((_, i) => (
+      <div key={i} class="skeleton-line"></div>
+    ))}
+  </div>
+)}
+
+{type === 'skeleton-card' && (
+  <div class={`skeleton-card ${className}`}>
+    <div class="skeleton-header"></div>
+    <div class="skeleton-content">
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line short"></div>
+    </div>
+  </div>
+)}
+
+{type === 'skeleton-grid' && (
+  <div class={`skeleton-grid ${className}`}>
+    {Array.from({ length: 4 }).map((_, i) => (
+      <div key={i} class="skeleton-card">
+        <div class="skeleton-header"></div>
+        <div class="skeleton-content">
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
+    ))}
+  </div>
+)}
+
+<style>
+  .loading-spinner {
+    display: inline-block;
+    position: relative;
+    width: 80px;
+    height: 80px;
+  }
+
+  .spinner-ring {
+    box-sizing: border-box;
+    display: block;
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    margin: 8px;
+    border: 4px solid var(--pipe-copper);
+    border-radius: 50%;
+    animation: spinner-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    border-color: var(--pipe-copper) transparent transparent transparent;
+  }
+
+  .spinner-ring:nth-child(1) {
+    animation-delay: -0.45s;
+  }
+
+  .spinner-ring:nth-child(2) {
+    animation-delay: -0.3s;
+  }
+
+  .spinner-ring:nth-child(3) {
+    animation-delay: -0.15s;
+  }
+
+  @keyframes spinner-ring {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .skeleton-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .skeleton-line {
+    height: 1rem;
+    background: linear-gradient(
+      90deg,
+      rgba(27, 75, 102, 0.1) 25%,
+      rgba(27, 75, 102, 0.2) 50%,
+      rgba(27, 75, 102, 0.1) 75%
+    );
+    background-size: 200% 100%;
+    border-radius: 4px;
+    animation: skeleton-loading 2s infinite;
+  }
+
+  .skeleton-line.short {
+    width: 60%;
+  }
+
+  .skeleton-card {
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+  }
+
+  .skeleton-header {
+    height: 200px;
+    background: linear-gradient(
+      90deg,
+      rgba(27, 75, 102, 0.1) 25%,
+      rgba(27, 75, 102, 0.2) 50%,
+      rgba(27, 75, 102, 0.1) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-loading 2s infinite;
+  }
+
+  .skeleton-content {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  @keyframes skeleton-loading {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinner-ring,
+    .skeleton-line,
+    .skeleton-header {
+      animation: none;
+      background: rgba(27, 75, 102, 0.1);
+    }
+  }
+</style>

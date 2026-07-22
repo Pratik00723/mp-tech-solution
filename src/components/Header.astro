@@ -16,12 +16,37 @@
                 <li><a href="/contact">Contact</a></li>
             </ul>
         </nav>
+
+        <!-- Service Selector Dropdown -->
+        <div class="service-selector">
+            <button class="service-btn" id="serviceSelectorBtn" aria-label="Find a service" title="Quick service finder">
+                <span class="service-icon">🔧</span>
+                <span class="service-label">Services</span>
+            </button>
+            <div class="service-dropdown" id="serviceDropdown">
+                <input
+                    type="text"
+                    id="serviceSearch"
+                    class="service-search"
+                    placeholder="Search services..."
+                    autocomplete="off"
+                />
+                <ul class="service-list" id="serviceList"></ul>
+            </div>
+        </div>
+
         <div class="contact-info">
             <a href="tel:+9779851110441" class="contact-link phone-number">
                 +977 985-1110441
             </a>
         </div>
+        <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
     </div>
+    <div class="mobile-nav-overlay" aria-hidden="true"></div>
 </header>
 
 <style>
@@ -59,8 +84,20 @@
         color: var(--ink-charcoal);
         font-weight: 700;
         position: relative;
+        transition: color 0.3s ease;
     }
-     nav a::after {
+
+    /* Active link indicator */
+    nav a[aria-current="page"] {
+        color: var(--pipe-copper);
+    }
+
+    nav a[aria-current="page"]::after {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+
+    nav a::after {
         content: '';
         position: absolute;
         width: 100%;
@@ -97,4 +134,389 @@
         background-color: var(--pipe-copper);
         color: var(--warm-off-white);
     }
+
+    /* Service Selector */
+    .service-selector {
+        position: relative;
+        display: none;
+        align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+        .service-selector {
+            display: flex;
+        }
+    }
+
+    .service-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: white;
+        border: 2px solid var(--pipe-copper);
+        border-radius: 8px;
+        color: var(--pipe-copper);
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .service-btn:hover {
+        background: var(--pipe-copper);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .service-btn.active {
+        background: var(--pipe-copper);
+        color: white;
+    }
+
+    .service-icon {
+        font-size: 1.1rem;
+    }
+
+    .service-dropdown {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: 0;
+        width: 280px;
+        background: white;
+        border: 2px solid var(--pipe-copper);
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(27, 75, 102, 0.15);
+        padding: 1rem;
+        max-height: 400px;
+        overflow-y: auto;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+
+    .service-dropdown.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .service-search {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid rgba(27, 75, 102, 0.2);
+        border-radius: 8px;
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        margin-bottom: 0.75rem;
+        transition: border-color 0.3s ease;
+    }
+
+    .service-search:focus {
+        outline: none;
+        border-color: var(--pipe-copper);
+        box-shadow: 0 0 0 3px rgba(181, 101, 29, 0.1);
+    }
+
+    .service-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .service-list li {
+        margin: 0;
+    }
+
+    .service-list a {
+        display: block;
+        padding: 0.75rem;
+        color: var(--ink-charcoal);
+        text-decoration: none;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .service-list a:hover {
+        background: rgba(181, 101, 29, 0.1);
+        color: var(--pipe-copper);
+        padding-left: 1rem;
+    }
+
+    /* Mobile Navigation */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        padding: 0.5rem;
+        cursor: pointer;
+        z-index: 1001;
+    }
+
+    .hamburger-line {
+        width: 24px;
+        height: 3px;
+        background-color: var(--deep-water-blue);
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        border-radius: 2px;
+    }
+
+    .hamburger[aria-expanded="true"] .hamburger-line:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger[aria-expanded="true"] .hamburger-line:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger[aria-expanded="true"] .hamburger-line:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .mobile-nav-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 999;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .mobile-nav-overlay.active {
+        display: block;
+        opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+        .hamburger {
+            display: flex;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background-color: var(--warm-off-white);
+            padding: 6rem 2rem 2rem;
+            box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        nav.active {
+            right: 0;
+        }
+
+        nav ul {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        nav li {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        nav a {
+            display: block;
+            padding: 1rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-info {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--pipe-copper);
+        }
+    }
 </style>
+
+<script>
+function initHeader() {
+    // Set active nav link based on current page
+    function setActiveNavLink() {
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('nav a');
+
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            let isActive = false;
+
+            if (href === '/' && currentPath === '/') {
+                isActive = true;
+            } else if (href !== '/' && currentPath.startsWith(href)) {
+                isActive = true;
+            }
+
+            if (isActive) {
+                link.setAttribute('aria-current', 'page');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    setActiveNavLink();
+}
+
+function initServiceSelector() {
+    const serviceSelectorBtn = document.getElementById('serviceSelectorBtn');
+    const serviceDropdown = document.getElementById('serviceDropdown');
+    const serviceSearch = document.getElementById('serviceSearch');
+    const serviceList = document.getElementById('serviceList');
+
+    if (!serviceSelectorBtn) return;
+
+    const SERVICES = [
+        "Plumbing leak detection",
+        "Plumbing leak repair",
+        "Plumbing pipe repair",
+        "Shower installation",
+        "Tap installation",
+        "Toilet installation",
+        "Water heater installation",
+        "Water tank installation",
+        "Water tank repair",
+        "Drain cleaning",
+        "Sewer repair",
+        "Commercial plumbing",
+        "Contract plumbing",
+        "Emergency Services",
+        "Plumbing Inspection",
+        "Plumbing Maintenance",
+        "Housing Plumbing Contractor",
+        "Kitchen Plumbing",
+        "Solar Installation",
+    ];
+
+    function slugify(text) {
+        return text.toString().toLowerCase()
+            .replace(/\s+/g, '-')
+            .replace(/[^\w\-]+/g, '')
+            .replace(/\-\-+/g, '-')
+            .replace(/^-+/, '')
+            .replace(/-+$/, '');
+    }
+
+    function renderServices(filter = '') {
+        serviceList.innerHTML = '';
+        const filtered = SERVICES.filter(s =>
+            s.toLowerCase().includes(filter.toLowerCase())
+        );
+
+        if (filtered.length === 0) {
+            serviceList.innerHTML = '<li style="padding: 1rem; text-align: center; color: #999;">No services found</li>';
+            return;
+        }
+
+        filtered.forEach(service => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = `/services/${slugify(service)}`;
+            a.textContent = service;
+            li.appendChild(a);
+            serviceList.appendChild(li);
+        });
+    }
+
+    // Toggle dropdown
+    serviceSelectorBtn.addEventListener('click', () => {
+        serviceDropdown.classList.toggle('active');
+        serviceSelectorBtn.classList.toggle('active');
+        if (serviceDropdown.classList.contains('active')) {
+            serviceSearch.focus();
+            renderServices();
+        }
+    });
+
+    // Filter services on search
+    serviceSearch.addEventListener('input', (e) => {
+        renderServices(e.target.value);
+    });
+
+    // Close dropdown on escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && serviceDropdown.classList.contains('active')) {
+            serviceDropdown.classList.remove('active');
+            serviceSelectorBtn.classList.remove('active');
+        }
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.service-selector') && serviceDropdown.classList.contains('active')) {
+            serviceDropdown.classList.remove('active');
+            serviceSelectorBtn.classList.remove('active');
+        }
+    });
+
+    // Close dropdown on service selection
+    serviceList.addEventListener('click', () => {
+        serviceDropdown.classList.remove('active');
+        serviceSelectorBtn.classList.remove('active');
+        serviceSearch.value = '';
+    });
+}
+
+function initMobileNav() {
+    const hamburger = document.querySelector('.hamburger');
+    const nav = document.querySelector('nav');
+    const overlay = document.querySelector('.mobile-nav-overlay');
+    const navLinks = document.querySelectorAll('nav a');
+
+    if (!hamburger) return;
+
+    function toggleMenu() {
+        const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+        hamburger.setAttribute('aria-expanded', !isOpen);
+        nav.classList.toggle('active');
+        overlay.classList.toggle('active');
+        document.body.style.overflow = !isOpen ? 'hidden' : '';
+    }
+
+    function closeMenu() {
+        hamburger.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', closeMenu);
+    navLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('active')) {
+            closeMenu();
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initHeader();
+    initServiceSelector();
+    initMobileNav();
+});
+document.addEventListener('astro:page-load', () => {
+    initHeader();
+    initServiceSelector();
+    initMobileNav();
+});
+</script>

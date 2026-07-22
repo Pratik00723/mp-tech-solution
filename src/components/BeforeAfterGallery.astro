@@ -1,0 +1,529 @@
+---
+// BeforeAfterGallery.astro - Image carousel showing plumbing work before/after
+---
+
+<section class="gallery-section">
+  <div class="gallery-container">
+    <h2>Our Work in Action</h2>
+    <p class="gallery-subtitle">Real plumbing problems, real solutions</p>
+
+    <div class="gallery-carousel" id="galleryCarousel">
+      <div class="gallery-slides" id="gallerySlides">
+        <!-- Slides will be loaded here by JavaScript -->
+        <div class="gallery-slide-placeholder">
+          <p>Loading gallery...</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <button class="carousel-nav prev" id="prevBtn" aria-label="Previous image">
+        ❮
+      </button>
+      <button class="carousel-nav next" id="nextBtn" aria-label="Next image">
+        ❯
+      </button>
+
+      <!-- Indicators -->
+      <div class="carousel-indicators" id="indicators"></div>
+
+      <!-- Pause/Play Button -->
+      <button class="carousel-pause-btn" id="galleryPauseBtn" aria-label="Pause carousel">
+        <span class="pause-icon">⏸</span>
+        <span class="play-icon" style="display: none;">▶</span>
+      </button>
+    </div>
+
+    <!-- Gallery Description -->
+    <div class="gallery-info" id="galleryInfo">
+      <div class="info-content">
+        <h3 id="galleryTitle">Service Showcase</h3>
+        <p id="galleryDesc">Explore our completed plumbing projects</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  async function initBeforeAfterGallery() {
+    const gallerySlides = document.getElementById('gallerySlides');
+    const indicators = document.getElementById('indicators');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pauseBtn = document.getElementById('galleryPauseBtn');
+    const pauseIcon = pauseBtn?.querySelector('.pause-icon');
+    const playIcon = pauseBtn?.querySelector('.play-icon');
+    const galleryTitle = document.getElementById('galleryTitle');
+    const galleryDesc = document.getElementById('galleryDesc');
+    const galleryCarousel = document.getElementById('galleryCarousel');
+
+    if (!gallerySlides || !indicators) return;
+
+    let currentIndex = 0;
+    let galleryItems = [];
+    let autoRotateInterval = null;
+    let isPaused = false;
+
+    // Fetch gallery data from backend
+    try {
+      const response = await fetch(`${import.meta.env.PUBLIC_API_URL || 'http://localhost:5000/api'}/gallery`);
+      const result = await response.json();
+
+      if (result.success && result.data && result.data.length > 0) {
+        galleryItems = result.data;
+      } else {
+        // Use demo data if no gallery items exist
+        galleryItems = [
+          {
+            id: 1,
+            before_url: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&h=400&fit=crop',
+            after_url: 'https://images.unsplash.com/photo-1584622614875-e72bc58d60a5?w=500&h=400&fit=crop',
+            description: 'Complete bathroom plumbing renovation',
+            service_area: 'Kathmandu',
+          },
+          {
+            id: 2,
+            before_url: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&h=400&fit=crop',
+            after_url: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=500&h=400&fit=crop',
+            description: 'Kitchen sink installation and drain repair',
+            service_area: 'Lalitpur',
+          },
+          {
+            id: 3,
+            before_url: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&h=400&fit=crop',
+            after_url: 'https://images.unsplash.com/photo-1584622614875-e72bc58d60a5?w=500&h=400&fit=crop',
+            description: 'Water heater replacement and installation',
+            service_area: 'Pokhara',
+          },
+        ];
+      }
+    } catch (error) {
+      console.error('Error loading gallery:', error);
+      // Use demo data on error
+      galleryItems = [
+        {
+          id: 1,
+          before_url: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&h=400&fit=crop',
+          after_url: 'https://images.unsplash.com/photo-1584622614875-e72bc58d60a5?w=500&h=400&fit=crop',
+          description: 'Complete bathroom plumbing renovation',
+          service_area: 'Kathmandu',
+        },
+      ];
+    }
+
+    // Render slides
+    function renderSlides() {
+      gallerySlides.innerHTML = '';
+      indicators.innerHTML = '';
+
+      galleryItems.forEach((item, index) => {
+        // Create slide
+        const slide = document.createElement('div');
+        slide.className = `gallery-slide ${index === 0 ? 'active' : ''}`;
+        slide.innerHTML = `
+          <div class="slide-comparison">
+            <div class="comparison-item before">
+              <img src="${item.before_url}" alt="Before - ${item.description}" loading="lazy" />
+              <span class="label">BEFORE</span>
+            </div>
+            <div class="comparison-divider"></div>
+            <div class="comparison-item after">
+              <img src="${item.after_url}" alt="After - ${item.description}" loading="lazy" />
+              <span class="label">AFTER</span>
+            </div>
+          </div>
+        `;
+        gallerySlides.appendChild(slide);
+
+        // Create indicator
+        const indicator = document.createElement('button');
+        indicator.className = `indicator ${index === 0 ? 'active' : ''}`;
+        indicator.setAttribute('aria-label', `Go to slide ${index + 1}`);
+        indicator.addEventListener('click', () => goToSlide(index));
+        indicators.appendChild(indicator);
+      });
+    }
+
+    function updateInfo() {
+      if (galleryItems[currentIndex]) {
+        galleryTitle.textContent = galleryItems[currentIndex].description;
+        galleryDesc.textContent = `📍 ${galleryItems[currentIndex].service_area}`;
+      }
+    }
+
+    function goToSlide(index) {
+      const slides = document.querySelectorAll('.gallery-slide');
+      const indicatorButtons = document.querySelectorAll('#indicators .indicator');
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+
+      indicatorButtons.forEach((indicator, i) => {
+        indicator.classList.toggle('active', i === index);
+      });
+
+      currentIndex = index;
+      updateInfo();
+
+      // Animate the transition
+      gsap.from('.slide-comparison', {
+        opacity: 0,
+        duration: 0.5,
+        ease: 'power2.inOut',
+      });
+    }
+
+    function nextSlide() {
+      const nextIndex = (currentIndex + 1) % galleryItems.length;
+      goToSlide(nextIndex);
+    }
+
+    function prevSlide() {
+      const prevIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+      goToSlide(prevIndex);
+    }
+
+    function startAutoRotate() {
+      if (!isPaused && !autoRotateInterval) {
+        autoRotateInterval = setInterval(nextSlide, 8000);
+      }
+    }
+
+    function stopAutoRotate() {
+      if (autoRotateInterval) {
+        clearInterval(autoRotateInterval);
+        autoRotateInterval = null;
+      }
+    }
+
+    function togglePause() {
+      isPaused = !isPaused;
+      if (isPaused) {
+        stopAutoRotate();
+        pauseIcon.style.display = 'none';
+        playIcon.style.display = 'inline';
+        pauseBtn.setAttribute('aria-label', 'Play carousel');
+      } else {
+        startAutoRotate();
+        pauseIcon.style.display = 'inline';
+        playIcon.style.display = 'none';
+        pauseBtn.setAttribute('aria-label', 'Pause carousel');
+      }
+    }
+
+    // Event listeners
+    nextBtn?.addEventListener('click', () => {
+      stopAutoRotate();
+      nextSlide();
+      if (!isPaused) startAutoRotate();
+    });
+    prevBtn?.addEventListener('click', () => {
+      stopAutoRotate();
+      prevSlide();
+      if (!isPaused) startAutoRotate();
+    });
+
+    // Pause button
+    pauseBtn?.addEventListener('click', togglePause);
+
+    // Pause on hover
+    galleryCarousel?.addEventListener('mouseenter', stopAutoRotate);
+    galleryCarousel?.addEventListener('mouseleave', () => {
+      if (!isPaused) startAutoRotate();
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Auto-rotate every 8 seconds (controlled via startAutoRotate)
+    startAutoRotate();
+
+    // Initial render
+    renderSlides();
+    updateInfo();
+
+    // Animate on load
+    gsap.from('.gallery-section', {
+      opacity: 0,
+      y: 30,
+      duration: 0.6,
+      ease: 'power2.out',
+    });
+  }
+
+  document.addEventListener('astro:page-load', initBeforeAfterGallery);
+  document.addEventListener('DOMContentLoaded', initBeforeAfterGallery);
+</script>
+
+<style>
+  .gallery-section {
+    padding: 4rem var(--padding-inline);
+    background-color: var(--warm-off-white);
+  }
+
+  .gallery-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: var(--deep-water-blue);
+  }
+
+  .gallery-subtitle {
+    text-align: center;
+    color: var(--ink-charcoal);
+    opacity: 0.8;
+    margin-bottom: 2.5rem;
+    font-size: 1.1rem;
+  }
+
+  .gallery-carousel {
+    position: relative;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(27, 75, 102, 0.1);
+    margin-bottom: 2rem;
+  }
+
+  .gallery-slides {
+    position: relative;
+    width: 100%;
+    padding-bottom: 75%; /* 4:3 aspect ratio */
+  }
+
+  .gallery-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+  }
+
+  .gallery-slide.active {
+    opacity: 1;
+  }
+
+  .slide-comparison {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .comparison-item {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .comparison-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .comparison-item .label {
+    position: absolute;
+    top: 1rem;
+    font-weight: 700;
+    color: white;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    padding: 0.5rem 0.75rem;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 4px;
+  }
+
+  .comparison-item.before .label {
+    left: 1rem;
+  }
+
+  .comparison-item.after .label {
+    right: 1rem;
+  }
+
+  .comparison-divider {
+    width: 3px;
+    background: var(--pipe-copper);
+    box-shadow: 0 0 10px rgba(181, 101, 29, 0.5);
+  }
+
+  .carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(181, 101, 29, 0.9);
+    color: white;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+
+  .carousel-nav:hover {
+    background: var(--pipe-copper);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .carousel-nav.prev {
+    left: 1rem;
+  }
+
+  .carousel-nav.next {
+    right: 1rem;
+  }
+
+  .carousel-indicators {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.75rem;
+    z-index: 10;
+  }
+
+  .indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .indicator.active {
+    background: var(--pipe-copper);
+    border-color: var(--pipe-copper);
+    transform: scale(1.2);
+  }
+
+  .indicator:hover {
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .gallery-info {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: linear-gradient(135deg, rgba(27, 75, 102, 0.05) 0%, rgba(181, 101, 29, 0.05) 100%);
+    border-radius: 12px;
+    border-left: 4px solid var(--pipe-copper);
+  }
+
+  .info-content h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--deep-water-blue);
+  }
+
+  .info-content p {
+    color: var(--ink-charcoal);
+    opacity: 0.8;
+  }
+
+  .gallery-slide-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--ink-charcoal);
+    opacity: 0.5;
+  }
+
+  .carousel-pause-btn {
+    position: absolute;
+    top: 1rem;
+    right: 3.5rem;
+    background: rgba(247, 244, 238, 0.9);
+    border: 1px solid var(--pipe-copper);
+    border-radius: 4px;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    z-index: 10;
+  }
+
+  .carousel-pause-btn:hover {
+    background: var(--pipe-copper);
+    color: var(--warm-off-white);
+    transform: scale(1.05);
+  }
+
+  .carousel-pause-btn:focus {
+    outline: 2px solid var(--pipe-copper);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .gallery-carousel {
+      border-radius: 12px;
+    }
+
+    .carousel-nav {
+      width: 40px;
+      height: 40px;
+      font-size: 1rem;
+    }
+
+    .carousel-nav.prev {
+      left: 0.75rem;
+    }
+
+    .carousel-nav.next {
+      right: 0.75rem;
+    }
+
+    .comparison-item .label {
+      font-size: 0.75rem;
+      padding: 0.375rem 0.5rem;
+      top: 0.75rem;
+    }
+
+    .comparison-item.before .label {
+      left: 0.75rem;
+    }
+
+    .comparison-item.after .label {
+      right: 0.75rem;
+    }
+
+    .carousel-indicators {
+      bottom: 1rem;
+      gap: 0.5rem;
+    }
+
+    .indicator {
+      width: 10px;
+      height: 10px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+    }
+
+    .gallery-subtitle {
+      font-size: 1rem;
+    }
+  }
+</style>
